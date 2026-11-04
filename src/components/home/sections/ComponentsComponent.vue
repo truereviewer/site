@@ -8,7 +8,7 @@
           v-for="(img, name, index) in components"
           @click="showInfoDialog(img.component, index)"
           :key="name"
-          class="text-center relative h-[25rem] border shadow rounded from-[oklch(from_var(--secondary-bg-color)_l_c_h_/_10%)] to-[oklch(from_var(--primary-bg-color)_l_c_h_/_70%)]"
+          class="text-center relative h-[25rem] border shadow rounded dark:border-[var(--dark-border-primary)]"
         >
           <v-icon class="absolute bottom-0 right-0" icon="$information" size="1.6rem" />
           <div

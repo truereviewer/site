@@ -2,8 +2,6 @@
 import ButtonComponent from '@/components/ButtonComponent.vue'
 import SectionComponent from '@/components/SectionComponent.vue'
 
-import { Countdown } from 'vue3-flip-countdown'
-
 import { Contact } from '@/enums/Contact'
 import { ref } from 'vue'
 
@@ -29,7 +27,7 @@ function onDialogLeave() {
             <v-icon
               @cick="showInfoDialog"
               ref="dialogActivator"
-              class="absolute hover:cursor-pointer -top-1 -right-4"
+              class="absolute hover:cursor-pointer -top-1 -right-4 dark:text-[var(--dark-text-color)]"
               icon="$information"
               size="1.4rem"
               color="black"
@@ -38,56 +36,13 @@ function onDialogLeave() {
           <img class="w-8 !m-0" src="/src/assets/img/give-love.png" alt="sponserware" />
         </div>
 
-        <!--        <p class="!mb-4 w-full">
-          This is a
-          <a
-            class="no-underline text-orange-400 inline-block pb-1"
-            href="https://github.com/sponsorware/docs"
-            target="_blank"
-            >sponsorware</a
-          >, meaning only those who sponsor to the GitHub account gain access to this repository.
-        </p>
-
-        <div class="max-w-[50rem] mb-4 mx-auto text-start">
-          <div>
-            <h3 class="!my-0 !text-2xl">Perks of this approach</h3>
-            <ul>
-              <li class="!mb-0">
-                Clients get uninterrupted usage since we don’t check license validity during use.
-              </li>
-              <li class="!mt-0">
-                Grace periods and other flexible options
-                <a :href="'mailto:' + Contact.EMAIL" class="italic font-normal">(contact us) </a>.
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h3 class="!my-0 !text-2xl">Drawbacks</h3>
-            <ul>
-              <li class="!mb-0">It can take a while to get your subscription activated.</li>
-              <li class="!mt-0">
-                You have to obtain a GitHub api key for the TrueReviewer package
-                <a class="font-normal italic" href="/documentation#installation-step1">(details)</a
-                >.
-              </li>
-            </ul>
-          </div>
-
-          <p class="font-bold italic">
-            If you can't afford following prices please don't hesitate to contact us
-            <a class="font-normal italic" href="/documentation#installation-step1">through</a>. As
-            mentioned above we provide flexible options and grace periods. That's why we call this a
-            <span class="text-[var(&#45;&#45;main-text-color)]">sponserware</span>.
-          </p>
-
-          <p>Need a guarentee? refer <a href="/@developer">here</a></p>
-        </div>-->
-
         <div class="flex flex-wrap items-center lg:flex-row justify-center gap-8 w-full">
           <div
-            class="p-2 lg:p-4 shadow border rounded lg:w-[35rem] bg-gradient-to-r from-[oklch(from_var(--secondary-bg-color)_l_c_h_/_10%)] to-[oklch(from_var(--primary-bg-color)_l_c_h_/_70%)]"
+            class="p-2 lg:p-4 shadow dark:border-[var(--dark-border-primary)] border rounded lg:w-[35rem] dark:bg-none dark:bg-[var(--dark-bg-secondary-color)] bg-gradient-to-r from-[oklch(from_var(--secondary-bg-color)_l_c_h_/_10%)] to-[oklch(from_var(--primary-bg-color)_l_c_h_/_70%)]"
           >
-            <ul class="text-start max-w-lg text-gray-800 list-inside !pl-0">
+            <ul
+              class="text-start max-w-lg text-gray-800 dark:text-[var(--text-dark-color)] list-inside !pl-0"
+            >
               <li class="flex flex-col justify-center !pl-0">
                 <span class="flex items-center">
                   <svg
@@ -318,7 +273,7 @@ function onDialogLeave() {
               </h2>
             </template>
 
-            <div class="prose lg:prose-lg p-4">
+            <div class="prose lg:prose-lg p-4 dark:prose-invert">
               <p class="!mb-4 w-full">
                 This is a
                 <a

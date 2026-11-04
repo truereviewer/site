@@ -3,7 +3,7 @@
     <template #header>{{ rcs.title() }}</template>
     <template #content>
       <div class="flex flex-flex gap-y-4 not-prose mb-8">
-        <div class="shadow border">
+        <div class="shadow border dark:border-[var(--dark-border-primary)]">
           <a :href="WidgetImg" target="_blank">
             <img :src="WidgetImg" />
           </a>
@@ -11,7 +11,9 @@
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-2 gap-y-8 w-full">
         <div class="flex flex-col gap-y-4">
-          <div class="lg:h-[36rem] rounded shadow border pt-2">
+          <div
+            class="lg:h-[30rem] rounded shadow border dark:border-[var(--dark-border-primary)] pt-2"
+          >
             <a :href="RatingDistributionImg" target="_blank">
               <picture>
                 <source media="(min-width:1024px)" :srcset="RatingDistributionImg" />
@@ -23,7 +25,9 @@
         </div>
 
         <div class="flex flex-col gap-y-4">
-          <div class="lg:h-[36rem] rounded shadow border pt-2">
+          <div
+            class="lg:h-[30rem] rounded shadow border dark:border-[var(--dark-border-primary)] pt-2"
+          >
             <a :href="SubRatingDistributionImg" target="_blank">
               <picture>
                 <source media="(min-width:1024px)" :srcset="SubRatingDistributionImg" />
@@ -35,7 +39,9 @@
         </div>
 
         <div class="flex flex-col gap-y-4 md:col-span-2 lg:col-span-1">
-          <div class="lg:h-[36rem] rounded shadow border pt-2">
+          <div
+            class="lg:h-[30rem] rounded shadow border dark:border-[var(--dark-border-primary)] pt-2"
+          >
             <a :href="MediaGalleryImgLg" target="_blank">
               <picture>
                 <source media="(min-width:1024px)" :srcset="MediaGalleryImgLg" />
@@ -46,8 +52,8 @@
           </div>
         </div>
       </div>
-      <div class="mt-8 w-full shadow border">
-        <div class="border w-full rounded p-4">
+      <div class="mt-8 w-full shadow border dark:border-[var(--dark-border-primary)]">
+        <div class="border dark:border-[var(--dark-border-primary)] w-full rounded p-4">
           <a href="/src/assets/img/reviewer/lg/4-1.png" target="_blank">
             <picture class="!mb-0">
               <source media="(min-width:1024px)" srcset="/src/assets/img/reviewer/lg/4-1.png" />

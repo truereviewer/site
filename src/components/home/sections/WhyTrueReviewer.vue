@@ -4,7 +4,7 @@
     <template #content>
       <div class="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         <div
-          class="text-center pb-4 border rounded bg-gradient-to-br from-[oklch(from_var(--secondary-bg-color)_l_c_h_/_10%)] to-[oklch(from_var(--primary-bg-color)_l_c_h_/_70%)]"
+          class="text-center pb-4 border rounded dark:bg-none dark:bg-[var(--dark-bg-ternary-color)] dark:border-[var(--dark-border-primary)] bg-gradient-to-br from-[oklch(from_var(--secondary-bg-color)_l_c_h_/_10%)] to-[oklch(from_var(--primary-bg-color)_l_c_h_/_70%)]"
         >
           <div class="relative w-full h-full overflow-hidden">
             <h3 class="!m-4">Builds Trust and Credibility</h3>
@@ -13,7 +13,7 @@
               <img class="w-24 !my-0" src="/src/assets/svg/trust.svg" alt="trust" />
             </div>
 
-            <ul class="text-gray-900 list-inside z-100 relative">
+            <ul class="text-gray-900 dark:text-[var(--dark-text-color)] list-inside z-100 relative">
               <li class="flex items-center text-start leading-normal px-2">
                 Positive reviews act as social proof, reassuring potential customers of your product
                 or service quality.
@@ -26,7 +26,7 @@
         </div>
 
         <div
-          class="text-center pb-4 border rounded bg-gradient-to-br from-[oklch(from_var(--secondary-bg-color)_l_c_h_/_10%)] to-[oklch(from_var(--primary-bg-color)_l_c_h_/_70%)]"
+          class="text-center pb-4 border rounded dark:bg-none dark:bg-[var(--dark-bg-ternary-color)] dark:border-[var(--dark-border-primary)] bg-gradient-to-br from-[oklch(from_var(--secondary-bg-color)_l_c_h_/_10%)] to-[oklch(from_var(--primary-bg-color)_l_c_h_/_70%)]"
         >
           <div class="relative w-full h-full overflow-hidden">
             <h3 class="!m-4">Boosts Customer Engagement</h3>
@@ -35,7 +35,7 @@
               <img class="w-24 !my-0" src="/src/assets/svg/customers.svg" alt="trust" />
             </div>
 
-            <ul class="text-gray-900 list-inside z-100 relative">
+            <ul class="text-gray-900 dark:text-[var(--dark-text-color)] list-inside z-100 relative">
               <li class="flex items-center text-start leading-normal px-2">
                 Encourages customers to interact with your business.
               </li>
@@ -48,7 +48,7 @@
         </div>
 
         <div
-          class="text-center pb-4 border rounded bg-gradient-to-br from-[oklch(from_var(--secondary-bg-color)_l_c_h_/_10%)] to-[oklch(from_var(--primary-bg-color)_l_c_h_/_70%)]"
+          class="text-center pb-4 border rounded dark:bg-none dark:bg-[var(--dark-bg-ternary-color)] dark:border-[var(--dark-border-primary)] bg-gradient-to-br from-[oklch(from_var(--secondary-bg-color)_l_c_h_/_10%)] to-[oklch(from_var(--primary-bg-color)_l_c_h_/_70%)]"
         >
           <div class="relative w-full h-full overflow-hidden">
             <h3 class="!m-4">Improves Online Visibility</h3>
@@ -57,7 +57,7 @@
               <img class="w-24 !my-0" src="/src/assets/svg/visibility.svg" alt="trust" />
             </div>
 
-            <ul class="text-gray-900 list-inside z-100 relative">
+            <ul class="text-gray-900 dark:text-[var(--dark-text-color)] list-inside z-100 relative">
               <li class="flex items-center text-start leading-normal px-2">
                 Search engines often prioritize businesses with more frequent and higher-quality
                 reviews, improving SEO rankings.
@@ -70,7 +70,7 @@
         </div>
 
         <div
-          class="text-center pb-4 border rounded bg-gradient-to-br from-[oklch(from_var(--secondary-bg-color)_l_c_h_/_10%)] to-[oklch(from_var(--primary-bg-color)_l_c_h_/_70%)]"
+          class="text-center pb-4 border rounded dark:bg-none dark:bg-[var(--dark-bg-ternary-color)] dark:border-[var(--dark-border-primary)] bg-gradient-to-br from-[oklch(from_var(--secondary-bg-color)_l_c_h_/_10%)] to-[oklch(from_var(--primary-bg-color)_l_c_h_/_70%)]"
         >
           <div class="relative w-full h-full overflow-hidden">
             <h3 class="!m-4">Provides Valuable Feedback</h3>
@@ -79,7 +79,7 @@
               <img class="w-24 !my-0" src="/src/assets/svg/feedback.svg" alt="trust" />
             </div>
 
-            <ul class="text-gray-900 list-inside z-100 relative">
+            <ul class="text-gray-900 dark:text-[var(--dark-text-color)] list-inside z-100 relative">
               <li class="flex items-center text-start leading-normal px-2">
                 Insights from reviews help identify strengths and areas for improvement in your
                 product or service.
@@ -92,7 +92,7 @@
         </div>
 
         <div
-          class="text-center pb-4 border rounded bg-gradient-to-br from-[oklch(from_var(--secondary-bg-color)_l_c_h_/_10%)] to-[oklch(from_var(--primary-bg-color)_l_c_h_/_70%)]"
+          class="text-center pb-4 border dark:bg-none dark:bg-[var(--dark-bg-ternary-color)] dark:border-[var(--dark-border-primary)] rounded bg-gradient-to-br from-[oklch(from_var(--secondary-bg-color)_l_c_h_/_10%)] to-[oklch(from_var(--primary-bg-color)_l_c_h_/_70%)]"
         >
           <div class="relative w-full h-full overflow-hidden">
             <h3 class="!m-4">Drives Sales Drives Sales</h3>
@@ -101,7 +101,7 @@
               <img class="w-24 !my-0" src="/src/assets/svg/sales-up.svg" alt="trust" />
             </div>
 
-            <ul class="text-gray-900 list-inside z-100 relative">
+            <ul class="text-gray-900 dark:text-[var(--dark-text-color)] list-inside z-100 relative">
               <li class="flex items-center text-start leading-normal px-2">
                 Engaging with reviews creates a positive experience that can inspire customer
                 loyalty.
@@ -114,7 +114,7 @@
         </div>
 
         <div
-          class="text-center pb-4 border rounded bg-gradient-to-br from-[oklch(from_var(--secondary-bg-color)_l_c_h_/_10%)] to-[oklch(from_var(--primary-bg-color)_l_c_h_/_70%)]"
+          class="text-center pb-4 border rounded dark:bg-none dark:bg-[var(--dark-bg-ternary-color)] dark:border-[var(--dark-border-primary)] bg-gradient-to-br from-[oklch(from_var(--secondary-bg-color)_l_c_h_/_10%)] to-[oklch(from_var(--primary-bg-color)_l_c_h_/_70%)]"
         >
           <div class="relative w-full h-full overflow-hidden">
             <h3 class="!m-4">Encourages Repeat Business</h3>
@@ -123,7 +123,7 @@
               <img class="w-24 !my-0" src="/src/assets/svg/repeat.svg" alt="trust" />
             </div>
 
-            <ul class="text-gray-900 list-inside z-100 relative">
+            <ul class="text-gray-900 dark:text-[var(--dark-text-color)] list-inside z-100 relative">
               <li class="flex items-center text-start leading-normal px-2">
                 Engaging with reviews creates a positive experience that can inspire customer
                 loyalty.
@@ -136,7 +136,7 @@
         </div>
 
         <div
-          class="text-center pb-4 border rounded bg-gradient-to-br from-[oklch(from_var(--secondary-bg-color)_l_c_h_/_10%)] to-[oklch(from_var(--primary-bg-color)_l_c_h_/_70%)]"
+          class="text-center pb-4 border rounded dark:bg-none dark:bg-[var(--dark-bg-ternary-color)] dark:border-[var(--dark-border-primary)] bg-gradient-to-br from-[oklch(from_var(--secondary-bg-color)_l_c_h_/_10%)] to-[oklch(from_var(--primary-bg-color)_l_c_h_/_70%)]"
         >
           <div class="relative w-full h-full overflow-hidden">
             <h3 class="!m-4">Differentiates Your Business</h3>
@@ -145,7 +145,7 @@
               <img class="w-24 !my-0" src="/src/assets/svg/unique.svg" alt="trust" />
             </div>
 
-            <ul class="text-gray-900 list-inside z-100 relative">
+            <ul class="text-gray-900 dark:text-[var(--dark-text-color)] list-inside z-100 relative">
               <li class="flex items-center text-start leading-normal px-2">
                 A strong review system sets your business apart from competitors, especially if you
                 have a higher rating or more testimonials.
@@ -167,5 +167,11 @@ h3 {
   font-size: 1.6rem !important;
   font-weight: normal !important;
   color: #000000 !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  h3 {
+    color: var(--text-dark-color) !important;
+  }
 }
 </style>

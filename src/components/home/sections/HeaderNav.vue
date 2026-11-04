@@ -60,7 +60,9 @@
           />
         </li>
         <li class="group block">
-          <a class="no-underline text-inherit inline-block pb-1" href="/#sponserware"
+          <a
+            class="no-underline text-inherit inline-block pb-1 main-text-color"
+            href="/#sponserware"
             >Claim | Sponserware</a
           >
           <hr
@@ -165,7 +167,7 @@
       </div>
 
       <div class="group block">
-        <a class="no-underline text-inherit inline-block pb-1" href="/#sponserware"
+        <a class="no-underline text-inherit inline-block pb-1 main-text-color" href="/#sponserware"
           >Claim | Sponserware</a
         >
         <hr

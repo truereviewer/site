@@ -6,7 +6,7 @@
       :src="ScrollToTopImg"
       alt="scroll to top"
       :class="[
-        'w-0 border rounded-full opacity-0 h-[2rem] z-[500] fixed bottom-4 right-4 transition-all cursor-pointer',
+        'w-0 border dark:text-[var(--dark-text-color)] rounded-full opacity-0 h-[2rem] z-[500] fixed bottom-4 right-4 transition-all cursor-pointer',
         { 'opacity-100 w-8': showTopNav }
       ]"
     />
@@ -17,7 +17,7 @@
       :src="ScrollToTopImg"
       alt="scroll to bottom"
       :class="[
-        'w-0 border rounded-full h-[2rem] opacity-0 z-[500] fixed top-4 right-4 transition-all cursor-pointer',
+        'w-0 border rounded-full dark:text-[var(--dark-text-color)] h-[2rem] opacity-0 z-[500] fixed top-4 right-4 transition-all cursor-pointer',
         { 'opacity-100 w-8': showBottomNav }
       ]"
     />

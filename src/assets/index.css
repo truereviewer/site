@@ -17,6 +17,12 @@ html {
   --secondary-border-color: oklch(82% 0.128 66.29);
   --primary-shadow-color: oklch(83% 0.128 66.29);
   --secondary-shadow-color: oklch(84% 0.128 66.29);
+  --dark-bg-color: oklch(14.5% 0 0);
+  --dark-bg-ternary-color: oklch(0.28 0 0 / 0.96);
+  --dark-bg-secondary-color: oklch(0.172 0.005 17.652 / 0.96);
+  --dark-text-color: #dfdddd;
+  --dark-text-bright: #ffff;
+  --dark-border-primary: rgb(48 42 42 / 0.96);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;

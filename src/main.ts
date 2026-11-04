@@ -53,7 +53,7 @@ const vuetify = createVuetify({
     }
   },
   theme: {
-    defaultTheme: 'light'
+    defaultTheme: 'system'
   }
 })
 
