@@ -6,7 +6,7 @@
       class="cursor-pointer flex gap-x-4 items-center justify-between p-2 border"
     >
       <h3 class="!my-0 !text-lg !text-black"><slot name="header" /></h3>
-      <span class="text-4xl secondary-text-color">+</span>
+      <span class="text-4xl">+</span>
     </div>
     <div
       v-else
@@ -16,7 +16,7 @@
       <h3 :class="['!my-0 !text-black  text-xs', { '!text-xl': expand }]">
         <slot name="header" />
       </h3>
-      <span class="text-4xl secondary-text-color">-</span>
+      <span class="text-4xl">-</span>
     </div>
     <p
       :class="[

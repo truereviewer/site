@@ -1,8 +1,10 @@
 <template>
   <div class="max-w-none overflow-hidden font-serif text-lg antialiased documentation">
-    <header class="relative px-6 bg-gradient-to-r bg-gradient-to-r from-green-600 to-green-700">
+    <header
+      class="relative px-6 bg-gradient-to-b from-[oklch(from_var(--primary-bg-color)_l_c_h_/_40%)] to-[oklch(from_var(--primary-bg-color)_l_c_h_/_90%)]"
+    >
       <div class="flex justify-end">
-        <HeaderNav />
+        <HeaderNav hoverColor="rgb(239 68 68)" />
       </div>
     </header>
     <div class="flex">

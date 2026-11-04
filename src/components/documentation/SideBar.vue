@@ -1,8 +1,5 @@
 <template>
-  <aside
-    ref="sideBar"
-    class="xl:w-[25%] text-base bg-gradient-to-r from-green-600 via-green-600/60 via-[20%] to-green-600"
-  >
+  <aside ref="sideBar" class="xl:w-[25%] text-base">
     <div
       v-if="!show"
       ref="showButton"

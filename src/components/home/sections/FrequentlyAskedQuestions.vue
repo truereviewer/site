@@ -4,9 +4,7 @@
     <template #content>
       <AccordianComponent>
         <template #header
-          ><span class="font-normal secondary-text-color"
-            >What is reviewer and why do I need it ?</span
-          ></template
+          ><span class="font-normal">What is reviewer and why do I need it ?</span></template
         >
         <template #content
           >Reviewer is a top-tier review system specifically designed for Laravel projects. Its
@@ -16,15 +14,13 @@
       </AccordianComponent>
 
       <AccordianComponent>
-        <template #header
-          ><span class="font-normal secondary-text-color">Is there demo available ?</span></template
-        >
+        <template #header><span class="font-normal">Is there demo available ?</span></template>
         <template #content>Yes. A playground has been setup for you here. </template>
       </AccordianComponent>
 
       <AccordianComponent>
         <template #header>
-          <span class="font-normal secondary-text-color">How do I have it ?</span>
+          <span class="font-normal">How do I have it ?</span>
         </template>
         <template #content
           >You must
@@ -38,9 +34,7 @@
         </template>
       </AccordianComponent>
       <AccordianComponent>
-        <template #header
-          ><span class="font-normal secondary-text-color">What is sponsorware ?</span></template
-        >
+        <template #header><span class="font-normal">What is sponsorware ?</span></template>
         <template #content
           >Sponsorware is simillar to github public repo but only the people who sponsored can
           access it. For more information refer this github repo about
@@ -52,9 +46,7 @@
         </template>
       </AccordianComponent>
       <AccordianComponent>
-        <template #header
-          ><span class="font-normal secondary-text-color">Why is sponsorware ?</span></template
-        >
+        <template #header><span class="font-normal">Why is sponsorware ?</span></template>
         <template #content
           >Sponsorware has more benefis over self hosted Repositories. Transparency is the biggest
           perk. As repository is in the github you can take all the advantages it offers(issues,
@@ -66,7 +58,7 @@
       </AccordianComponent>
       <AccordianComponent>
         <template #header
-          ><span class="font-normal secondary-text-color"
+          ><span class="font-normal"
             >How long will it take to my subscription get activated ?</span
           ></template
         >
@@ -81,9 +73,7 @@
         </template>
       </AccordianComponent>
       <AccordianComponent>
-        <template #header
-          ><span class="font-normal secondary-text-color">Can I get a refund ?</span></template
-        >
+        <template #header><span class="font-normal">Can I get a refund ?</span></template>
         <template #content>
           Due to the digital nature of the sponserware, we are unable to offer refunds once
           subscribed. We encourage you to carefully review the features and functionalities of
