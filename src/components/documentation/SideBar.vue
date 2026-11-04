@@ -15,7 +15,7 @@
     >
       <nav
         :class="[
-          'relative overflow-scroll w-full top-0 right-0 z-50 xl:static bg-gray-100 xl:bg-white h-svh pb-16 transition-all',
+          'relative overflow-scroll w-full top-0 right-0 z-50 xl:static dark:bg-[var(--dark-bg-color)] bg-gray-100 xl:bg-white h-svh pb-16 transition-all',
           { '!w-0 opacity-0': !show }
         ]"
       >

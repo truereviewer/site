@@ -1,7 +1,9 @@
 <template>
-  <div class="max-w-none overflow-hidden font-serif text-lg antialiased documentation">
+  <div
+    class="max-w-none overflow-hidden font-serif text-lg antialiased documentation dark:bg-[var(--dark-bg-color)]"
+  >
     <header
-      class="relative px-6 bg-gradient-to-b from-[oklch(from_var(--primary-bg-color)_l_c_h_/_40%)] to-[oklch(from_var(--primary-bg-color)_l_c_h_/_90%)]"
+      class="relative px-6 bg-gradient-to-b dark:from-[oklch(from_var(--dark-bg-color)_l_c_h_/_40%)] dark:to-[oklch(from_var(--dark-bg-ternary-color)_l_c_h_/_90%)] from-[oklch(from_var(--primary-bg-color)_l_c_h_/_40%)] to-[oklch(from_var(--primary-bg-color)_l_c_h_/_90%)]"
     >
       <div class="flex justify-end">
         <HeaderNav hoverColor="rgb(239 68 68)" />
