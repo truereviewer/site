@@ -35,5 +35,9 @@ import { useMetaTags } from '@/composables/useMetaTags'
 import AIComponent from '@/components/home/sections/AIComponent.vue'
 import TopButtonNavigation from '@/components/TopButtonNavigation.vue'
 
-useMetaTags({ title: 'Home', description: 'Ideal review system for Laravel projects' })
+useMetaTags({
+  title: 'TrueReviewer - Laravel Review & Rating System',
+  description:
+    'TrueReviewer is a Laravel package for reviews and ratings. Let users share honest feedback, rate products or services, and manage review data effortlessly.'
+})
 </script>

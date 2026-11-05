@@ -94,7 +94,8 @@ import { Contact } from '@/enums/Contact'
 import DeveloperImg from '@/assets/img/developer.png'
 
 useMetaTags({
-  title: '@developer',
-  description: 'About the developer'
+  title: 'About the Developer - TrueReviewer',
+  description:
+    'Meet the developer behind TrueReviewer, a Laravel review and rating system, and learn what else they are building.'
 })
 </script>

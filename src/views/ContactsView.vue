@@ -54,7 +54,8 @@ import { useMetaTags } from '@/composables/useMetaTags'
 import { Contact } from '@/enums/Contact'
 
 useMetaTags({
-  title: 'Contacts',
-  description: 'Reach out to TrueReviewer for any questions or assistance!'
+  title: 'Contacts - TrueReviewer',
+  description:
+    'Reach out to the TrueReviewer team for support, feature requests, or any questions about the Laravel review and rating package.'
 })
 </script>

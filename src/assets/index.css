@@ -40,7 +40,7 @@ body {
     font-family: 'Inter', Arial, sans-serif;
     }
 
-  h2 {
+  h1,h2 {
     color: var(--main-text-color) !important;
   }
 
@@ -92,10 +92,15 @@ body {
   }
 }
 
-.documentation h2,
+.documentation h1,
+h2,
 h3,
 h4 {
   font-family: 'Franklin Gothic Medium', sans-serif, Inter, Helvetica, sans-serif;
+}
+
+.documentation h1 {
+  @apply text-5xl;
 }
 
 .documentation h3 {

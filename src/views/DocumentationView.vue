@@ -12,6 +12,9 @@
     <div class="flex">
       <SideBar />
       <main class="w-full xl:w-[75%] mt-4 space-y-8">
+        <h1 class="mt-6 mb-2 px-4 lg:!px-16 text-[var(--main-text-color)]">
+          TrueReviewer Documentation
+        </h1>
         <RequirementsSection />
         <InstallationSection />
         <TroubleShooting />
@@ -69,8 +72,9 @@ import BasicSection from '@/components/documentation/theming/BasicSection.vue'
 import TroubleShooting from '@/components/documentation/TroubleShooting.vue'
 
 useMetaTags({
-  title: 'Documentation',
-  description: 'The documentation provides everything you need to know about TrueReviewer'
+  title: 'Documentation - TrueReviewer',
+  description:
+    'Install, configure, and use TrueReviewer in your Laravel project. Full guide for reviews, ratings, API traits, and troubleshooting.'
 })
 </script>
 
