@@ -1,31 +1,38 @@
 import type { MetaTags } from '@/interfaces'
-import { onBeforeMount } from 'vue'
 import { useHead } from '@unhead/vue'
 
+const SITE_URL = 'https://truereviewer.netlify.app'
+
 export function useMetaTags(tags: MetaTags) {
-  onBeforeMount(() => {
-    useHead({
-      title: `${tags.title} - TrueReviewer`,
-      meta: [
-        // Meta tags
-        { name: 'description', content: tags.description },
+  const title = tags.title
+  const url = `${SITE_URL}${window.location.pathname}`
+  const image = `${SITE_URL}/og.png`
 
-        // OG tags
-        { name: 'og:type', content: 'product' },
-        { name: 'og:title', content: 'TrueReviewer' },
-        { name: 'og:url', content: window.location.origin + window.location.pathname },
-        { name: 'og:description', content: tags.description },
-        { name: 'og:plural_title', content: 'TrueReviewer' },
-        { name: 'og:image', content: window.location.origin + '/og.png' },
+  useHead({
+    title,
+    link: [{ rel: 'canonical', href: url }],
+    meta: [
+      // Meta tags
+      { name: 'description', content: tags.description },
 
-        // Twitter Card
-        { name: 'twitter:card', content: 'summary' },
-        { name: 'twitter:title', content: 'TrueReviewer' },
-        { name: 'twitter:site', content: '@Truereviewer_LM' },
-        { name: 'twitter:description', content: tags.description },
-        { name: 'twitter:image', content: window.location.origin + '/og.png' },
-        { name: 'twitter:image:alt', content: 'TrueReviewer image' }
-      ]
-    })
+      // OG tags
+      { property: 'og:type', content: 'website' },
+      { property: 'og:site_name', content: 'TrueReviewer' },
+      { property: 'og:title', content: title },
+      { property: 'og:url', content: url },
+      { property: 'og:description', content: tags.description },
+      { property: 'og:image', content: image },
+      { property: 'og:image:width', content: '1200' },
+      { property: 'og:image:height', content: '630' },
+      { property: 'og:image:alt', content: 'TrueReviewer preview image' },
+
+      // Twitter Card
+      { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:title', content: title },
+      { name: 'twitter:site', content: '@Truereviewer_LM' },
+      { name: 'twitter:description', content: tags.description },
+      { name: 'twitter:image', content: image },
+      { name: 'twitter:image:alt', content: 'TrueReviewer preview image' }
+    ]
   })
 }
