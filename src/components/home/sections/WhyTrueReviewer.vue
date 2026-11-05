@@ -10,7 +10,7 @@
             <h3 class="!m-4">Builds Trust and Credibility</h3>
 
             <div class="w-full flex justify-center items-center">
-              <img class="w-24 !my-0" src="/src/assets/svg/trust.svg" alt="trust" />
+              <img class="w-24 !my-0" src="/src/assets/svg/trust.svg" alt="Built-in trust" />
             </div>
 
             <ul class="text-gray-900 dark:text-[var(--dark-text-color)] list-inside z-100 relative">
@@ -32,7 +32,7 @@
             <h3 class="!m-4">Boosts Customer Engagement</h3>
 
             <div class="w-full flex justify-center items-center">
-              <img class="w-24 !my-0" src="/src/assets/svg/customers.svg" alt="trust" />
+              <img class="w-24 !my-0" src="/src/assets/svg/customers.svg" alt="Real customer reviews" />
             </div>
 
             <ul class="text-gray-900 dark:text-[var(--dark-text-color)] list-inside z-100 relative">
@@ -54,7 +54,7 @@
             <h3 class="!m-4">Improves Online Visibility</h3>
 
             <div class="w-full flex justify-center items-center">
-              <img class="w-24 !my-0" src="/src/assets/svg/visibility.svg" alt="trust" />
+              <img class="w-24 !my-0" src="/src/assets/svg/visibility.svg" alt="Increased visibility" />
             </div>
 
             <ul class="text-gray-900 dark:text-[var(--dark-text-color)] list-inside z-100 relative">
@@ -76,7 +76,7 @@
             <h3 class="!m-4">Provides Valuable Feedback</h3>
 
             <div class="w-full flex justify-center items-center">
-              <img class="w-24 !my-0" src="/src/assets/svg/feedback.svg" alt="trust" />
+              <img class="w-24 !my-0" src="/src/assets/svg/feedback.svg" alt="Honest user feedback" />
             </div>
 
             <ul class="text-gray-900 dark:text-[var(--dark-text-color)] list-inside z-100 relative">
@@ -98,7 +98,7 @@
             <h3 class="!m-4">Drives Sales Drives Sales</h3>
 
             <div class="w-full flex justify-center items-center">
-              <img class="w-24 !my-0" src="/src/assets/svg/sales-up.svg" alt="trust" />
+              <img class="w-24 !my-0" src="/src/assets/svg/sales-up.svg" alt="Boosted sales" />
             </div>
 
             <ul class="text-gray-900 dark:text-[var(--dark-text-color)] list-inside z-100 relative">
@@ -120,7 +120,7 @@
             <h3 class="!m-4">Encourages Repeat Business</h3>
 
             <div class="w-full flex justify-center items-center">
-              <img class="w-24 !my-0" src="/src/assets/svg/repeat.svg" alt="trust" />
+              <img class="w-24 !my-0" src="/src/assets/svg/repeat.svg" alt="Customer retention" />
             </div>
 
             <ul class="text-gray-900 dark:text-[var(--dark-text-color)] list-inside z-100 relative">
@@ -142,7 +142,7 @@
             <h3 class="!m-4">Differentiates Your Business</h3>
 
             <div class="w-full flex justify-center items-center">
-              <img class="w-24 !my-0" src="/src/assets/svg/unique.svg" alt="trust" />
+              <img class="w-24 !my-0" src="/src/assets/svg/unique.svg" alt="Unique reviews" />
             </div>
 
             <ul class="text-gray-900 dark:text-[var(--dark-text-color)] list-inside z-100 relative">

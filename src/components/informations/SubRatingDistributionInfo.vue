@@ -8,7 +8,7 @@
         <picture class="border rounded p-4">
           <source media="(min-width:1024px)" :srcset="SubRatingDistributionImg" />
           <source media="(min-width:768px)" :srcset="SubRatingDistributionImg" />
-          <img :src="SubRatingDistributionImg" alt="Sub ratng distribution" />
+          <img :src="SubRatingDistributionImg" alt="Sub rating distribution" />
         </picture>
       </a>
     </template>
