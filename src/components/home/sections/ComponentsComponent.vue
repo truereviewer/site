@@ -4,7 +4,6 @@
     <template #content>
       <div class="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 hover:cursor-pointer">
         <div
-          ref="info"
           v-for="(img, name, index) in components"
           :key="name"
           class="text-center relative h-[25rem] border shadow rounded dark:border-[var(--dark-border-primary)]"
@@ -31,8 +30,9 @@
           <button
             type="button"
             :aria-labelledby="`component-card-title-${index}`"
+            aria-haspopup="dialog"
             class="absolute inset-0 z-10 m-0 p-0 border-none bg-transparent cursor-pointer"
-            @click="showInfoDialog(img.component, img.title, index)"
+            @click="showInfoDialog(img.component, img.title)"
           ></button>
 
           <v-icon
@@ -46,9 +46,7 @@
 
       <v-dialog
         v-model="showDialog"
-        :activator="dialogActivator"
         :aria-label="activeTitle ? `${activeTitle} details` : undefined"
-        @afterLeave="onDialogLeave"
       >
         <template v-slot:default="{ isActive }">
           <v-card :title="activeTitle">
@@ -67,7 +65,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, useTemplateRef, shallowRef } from 'vue'
+import { ref, shallowRef } from 'vue'
 import type { Component } from 'vue'
 import SectionComponent from '@/components/SectionComponent.vue'
 import WidgetImg from '@/assets/img/reviewer/full-widget.png'
@@ -184,26 +182,15 @@ const components: Record<string, ImgComponent> = {
   }
 }
 
-const infoRefs = useTemplateRef<HTMLDivElement[]>('info')
-
-const dialogActivator = ref()
 const showDialog = ref(false)
 
 const activeInfoComponent = shallowRef()
 const activeTitle = ref('')
 
-function showInfoDialog(component: Component, title: string, index: number) {
-  dialogActivator.value = infoRefs.value![index]
+function showInfoDialog(component: Component, title: string) {
   activeInfoComponent.value = component
   activeTitle.value = title
   showDialog.value = true
-}
-
-function onDialogLeave() {
-  dialogActivator.value = undefined
-  activeInfoComponent.value = undefined
-  activeTitle.value = ''
-  showDialog.value = false
 }
 </script>
 
