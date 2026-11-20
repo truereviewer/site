@@ -1,6 +1,6 @@
 <template>
   <div id="customization" class="!mt-8">
-    <h3><a href="#customization">Customization</a></h3>
+    <h3>Customization</h3>
     <div>
       <AlertComponent class="mt-4" type="notice">
         You should've published the reviewer assets. You can refer the instruction
@@ -9,7 +9,12 @@
       <p>
         Reviewer leverge the primevue ui components package. So you can customize reviewer
         components as described in the
-        <a class="font-bold" href="https://primevue.org/theming/styled/" target="_blank">
+        <a
+          class="font-bold"
+          href="https://primevue.org/theming/styled/"
+          target="_blank"
+          rel="noopener"
+        >
           documentation.
         </a>
       </p>
@@ -17,7 +22,13 @@
       <div class="space-y-6">
         <div class="space-y-4">
           <h4 id="customization-components">
-            <a href="#customization-components">Components</a>
+            Components
+            <a
+              href="#customization-components"
+              class="section-permalink"
+              aria-label="Link to this section"
+              >#</a
+            >
           </h4>
           <p>
             All the reviewer components are published at
@@ -29,30 +40,52 @@
 
         <div class="space-y-4">
           <h4 id="customization-presets">
-            <a href="#customization-presets">Presets</a>
+            Presets
+            <a
+              href="#customization-presets"
+              class="section-permalink"
+              aria-label="Link to this section"
+              >#</a
+            >
           </h4>
           <p>
             Reviewer support serveral
-            <a class="font-bold" href="https://primevue.org/theming/styled/#presets" target="_blank"
+            <a
+              class="font-bold"
+              href="https://primevue.org/theming/styled/#presets"
+              target="_blank"
+              rel="noopener"
               >presets.
             </a>
             Reviewer uses Aura theme by default. You can change it in
             <code class="code-inline">app.ts</code> file, in
             <code class="code-inline">/resources/reviewer/ts/app.ts</code> path.
-            <CodeBlock language="ts" :code="defaultTheme" />
           </p>
+          <div>
+            <CodeBlock language="ts" :code="defaultTheme" />
+          </div>
         </div>
 
         <div class="space-y-4">
-          <h4 id="customization-presets">
-            <a href="#customization-presets">Customizing Presets</a>
+          <h4 id="customization-customizing-presets">
+            Customizing Presets
+            <a
+              href="#customization-customizing-presets"
+              class="section-permalink"
+              aria-label="Link to this section"
+              >#</a
+            >
           </h4>
           <p>
             With primevue, customizing presets are super easy. Let's imaging your site's main theme
             color indigo. You can change reviewer to match your main theme color(indigo) with below
             simple steps.
 
-            <a class="font-bold" href="https://primevue.org/theming/styled/#presets" target="_blank"
+            <a
+              class="font-bold"
+              href="https://primevue.org/theming/styled/#presets"
+              target="_blank"
+              rel="noopener"
               >presets.
             </a>
           </p>
@@ -65,6 +98,7 @@
                 class="font-bold"
                 href="https://primevue.org/theming/styled/#colors"
                 target="_blank"
+                rel="noopener"
                 >here.</a
               >
             </p>

@@ -1,6 +1,6 @@
 <template>
   <DocumentationSection id="installation">
-    <template #header><a href="#installation">Installation</a></template>
+    <template #header> Installation </template>
     <template #content>
       <p>
         You can install TrueReviewer in your monolithic Laravel project(server-side rendering) or
@@ -9,7 +9,13 @@
 
       <div class="space-y-6">
         <h3 id="installation-monolithic" class="mb-6 !text-2xl">
-          <a href="#installation-monolithic"> Monolithic (server-side rendering) </a>
+          Monolithic (server-side rendering)
+          <a
+            href="#installation-monolithic"
+            class="section-permalink"
+            aria-label="Link to this section"
+            >#</a
+          >
         </h3>
         <AlertComponent type="notice">
           <p>
@@ -25,8 +31,7 @@
         <iframe
           class="aspect-video border w-full"
           src="https://www.youtube.com/embed/Jdp7xRmY7r4?si=akKGe2cM33hedxNk"
-          title="Installation"
-          frameborder="0"
+          title="TrueReviewer installation walkthrough video"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           referrerpolicy="strict-origin-when-cross-origin"
           allowfullscreen
@@ -36,13 +41,32 @@
           <p>
             If you are using token-based authentication (classic token with full repo scope) for
             GitHub in a development environment, you might not need to follow
-            <a class="underline" href="#installation-step1">step1</a> and
-            <a class="underline" href="#installation-step2">step2</a>
+            <a
+              class="underline"
+              href="#installation-step1"
+              aria-label="Step 1 of the Monolithic installation"
+              >step1</a
+            >
+            and
+            <a
+              class="underline"
+              href="#installation-step2"
+              aria-label="Step 2 of the Monolithic installation"
+              >step2</a
+            >
           </p>
         </AlertComponent>
 
         <div class="space-y-4">
-          <h3 id="installation-step1"><a href="#installation-step1">Step-1</a></h3>
+          <h3 id="installation-step1">
+            Step-1
+            <a
+              href="#installation-step1"
+              class="section-permalink"
+              aria-label="Link to this section"
+              >#</a
+            >
+          </h3>
           <p>
             Obtain a <b>classic</b> personal access token (fine-grained tokens won't support) with
             repo scope (Full control of private repositories) access to the following TrueReviewer
@@ -50,18 +74,32 @@
           </p>
           <ul class="!mt-2 ml-2 list-disc list-inside">
             <li>
-              <a class="underline" href="https://github.com/truereviewer/sdk" target="_blank"
+              <a
+                class="underline"
+                href="https://github.com/truereviewer/sdk"
+                target="_blank"
+                rel="noopener"
                 >TrueReviewer SDK</a
               >
             </li>
             <li>
-              <a class="underline" href="https://github.com/truereviewer/vur-front" target="_blank">
+              <a
+                class="underline"
+                href="https://github.com/truereviewer/vur-front"
+                target="_blank"
+                rel="noopener"
+              >
                 TrueReviewer vue-front
               </a>
             </li>
 
             <li>
-              <a class="underline" href="https://github.com/truereviewer/reviewer" target="_blank">
+              <a
+                class="underline"
+                href="https://github.com/truereviewer/reviewer"
+                target="_blank"
+                rel="noopener"
+              >
                 TrueReviewer Reviewer
               </a>
             </li>
@@ -72,12 +110,24 @@
               >Settings &rarr; Developer settings &rarr; Personal access tokens &rarr; Tokens
               (classic)</code
             >
-            <img class="lg:object-none" :src="PATToken" alt="Token Scope" />
+            <img
+              class="lg:object-none"
+              :src="PATToken"
+              alt="GitHub personal access token scope selection with the repo scope, Full control of private repositories, checked"
+            />
           </p>
         </div>
 
         <div class="space-y-4">
-          <h3 id="installation-step2"><a href="#installation-step2">Step-2</a></h3>
+          <h3 id="installation-step2">
+            Step-2
+            <a
+              href="#installation-step2"
+              class="section-permalink"
+              aria-label="Link to this section"
+              >#</a
+            >
+          </h3>
           <p>
             Create <code class="code-inline">auth.json</code> in the root of your project and
             include the token.
@@ -89,34 +139,67 @@
             <p>
               You should never add auth.json file to a VCS. Make sure you have add it to the
               <code class="code-inline">.gitignore</code>
-
-              <CodeBlock language="bash" code="auth.json" />
             </p>
+            <div>
+              <CodeBlock language="bash" code="auth.json" />
+            </div>
           </AlertComponent>
         </div>
 
         <div class="space-y-4">
-          <h3 id="installation-step3"><a href="#installation-step3">Step-3</a></h3>
+          <h3 id="installation-step3">
+            Step-3
+            <a
+              href="#installation-step3"
+              class="section-permalink"
+              aria-label="Link to this section"
+              >#</a
+            >
+          </h3>
           <p>Next, add the repository URL to your composer.json file.</p>
 
           <CodeBlock language="bash" :code="addRepo" />
         </div>
 
         <div class="space-y-4">
-          <h3 id="installation-step4"><a href="#installation-step4">Step-4</a></h3>
+          <h3 id="installation-step4">
+            Step-4
+            <a
+              href="#installation-step4"
+              class="section-permalink"
+              aria-label="Link to this section"
+              >#</a
+            >
+          </h3>
           <p>Install the reviewer via composer.</p>
 
           <CodeBlock language="bash" code="composer require truereviewer/reviewer" />
         </div>
         <div class="space-y-4">
-          <h3 id="installation-step5"><a href="#installation-step5">Step-5</a></h3>
+          <h3 id="installation-step5">
+            Step-5
+            <a
+              href="#installation-step5"
+              class="section-permalink"
+              aria-label="Link to this section"
+              >#</a
+            >
+          </h3>
           <p>Run below command to setup the package.</p>
 
           <CodeBlock language="bash" code="php artisan reviewer:setup" />
         </div>
 
         <div class="space-y-4">
-          <h3 id="installation-step6"><a href="#installation-step6">Step-6</a></h3>
+          <h3 id="installation-step6">
+            Step-6
+            <a
+              href="#installation-step6"
+              class="section-permalink"
+              aria-label="Link to this section"
+              >#</a
+            >
+          </h3>
           <p>
             Add <code class="code-inline">id</code> attribute to the root element and assign it
             value <code class="code-inline">reviewer</code>. Then include the reviewer assets in
@@ -128,7 +211,15 @@
         </div>
 
         <div class="space-y-4">
-          <h3 id="installation-step7"><a href="#installation-step7">Step-7</a></h3>
+          <h3 id="installation-step7">
+            Step-7
+            <a
+              href="#installation-step7"
+              class="section-permalink"
+              aria-label="Link to this section"
+              >#</a
+            >
+          </h3>
           <p>
             The Reviewable model must extend the Reviewable class. Since this class extends the
             <code class="code-inline">Model</code>
@@ -139,7 +230,15 @@
         </div>
 
         <div class="space-y-4">
-          <h3 id="installation-step8"><a href="#installation-step8">Step-8</a></h3>
+          <h3 id="installation-step8">
+            Step-8
+            <a
+              href="#installation-step8"
+              class="section-permalink"
+              aria-label="Link to this section"
+              >#</a
+            >
+          </h3>
           <p>
             Use the components wherever needed. Refer to the Components section for detailed
             guidance. Each component requires <code>id</code> and <code>modelType</code> props.
@@ -151,7 +250,10 @@
 
       <div class="!mt-12">
         <h3 id="installation-api" class="mb-6 !text-2xl">
-          <a href="#installation-api"> API (with a separate back-end and vue.js front-end) </a>
+          API (with a separate back-end and vue.js front-end)
+          <a href="#installation-api" class="section-permalink" aria-label="Link to this section"
+            >#</a
+          >
         </h3>
 
         <AlertComponent type="notice">
@@ -167,53 +269,95 @@
 
         <div class="mb-6">
           <h3 id="installation-api-front-end">
-            <a href="#installation-api-front-end"> Front-End (Vue.js) </a>
+            Front-End (Vue.js)
+            <a
+              href="#installation-api-front-end"
+              class="section-permalink"
+              aria-label="Link to this section"
+              >#</a
+            >
           </h3>
           <div class="!mt-4">
             <div class="space-y-4">
               <div>
-                <h3 id="installation-api-front-end-step1" class="!text-lg">
-                  <a href="#installation-api-front-end-step1">Step-1</a>
-                </h3>
+                <h4 id="installation-api-front-end-step1" class="!text-lg">
+                  Step-1
+                  <a
+                    href="#installation-api-front-end-step1"
+                    class="section-permalink"
+                    aria-label="Link to this section"
+                    >#</a
+                  >
+                </h4>
                 <p class="!mt-2">
                   Obtain a classic personal access token with full repo scope to the
                   <a
                     class="underline"
                     href="https://github.com/truereviewer/vue-front"
                     target="_blank"
+                    rel="noopener"
                     >Reviewer vue-front repository
                   </a>
                   &nbsp; as described in
-                  <a class="underline" href="#installation-step1">step-1</a>.
+                  <a
+                    class="underline"
+                    href="#installation-step1"
+                    aria-label="Step 1 of the Monolithic installation"
+                    >step-1</a
+                  >.
                 </p>
               </div>
               <div>
-                <h3 id="installation-api-front-end-step2" class="!text-lg">
-                  <a href="#installation-api-front-end-step2">Step-2</a>
-                </h3>
+                <h4 id="installation-api-front-end-step2" class="!text-lg">
+                  Step-2
+                  <a
+                    href="#installation-api-front-end-step2"
+                    class="section-permalink"
+                    aria-label="Link to this section"
+                    >#</a
+                  >
+                </h4>
                 <p class="!mt-2">
                   Add the package to the dependencies array in the following format.
                 </p>
                 <CodeBlock language="js" :code="addRepoPackageJson" />
               </div>
               <div>
-                <h3 id="installation-api-front-end-step3" class="!text-lg">
-                  <a href="#installation-api-front-end-step3">Step-3</a>
-                </h3>
+                <h4 id="installation-api-front-end-step3" class="!text-lg">
+                  Step-3
+                  <a
+                    href="#installation-api-front-end-step3"
+                    class="section-permalink"
+                    aria-label="Link to this section"
+                    >#</a
+                  >
+                </h4>
                 <p class="!mt-2">Install the package.</p>
                 <CodeBlock language="bash" code="npm install @truereviewer/vue-front" />
               </div>
               <div>
-                <h3 id="installation-api-front-end-step4" class="!text-lg">
-                  <a href="#installation-api-front-end-step4">Step-4</a>
-                </h3>
+                <h4 id="installation-api-front-end-step4" class="!text-lg">
+                  Step-4
+                  <a
+                    href="#installation-api-front-end-step4"
+                    class="section-permalink"
+                    aria-label="Link to this section"
+                    >#</a
+                  >
+                </h4>
                 <p class="!mt-2">Setup the reviewer.</p>
                 <CodeBlock language="js" :code="setupFrontend" />
               </div>
               <div>
-                <h3 id="installation-api-front-end-step5" class="!text-lg">
-                  <a href="#installation-api-front-end-step5">Step-5</a>
-                </h3>
+                <h4 id="installation-api-front-end-step5" class="!text-lg">
+                  Step-5
+                  <a
+                    href="#installation-api-front-end-step5"
+                    class="section-permalink"
+                    aria-label="Link to this section"
+                    >#</a
+                  >
+                </h4>
                 <p class="!mt-2">Use the components.</p>
                 <p class="font-bold text-base !mt-2">Globally</p>
                 <CodeBlock language="js" :code="useComponentsGlobaly" />
@@ -227,37 +371,81 @@
 
         <div class="!mt-8">
           <h3 id="installation-api-back-end">
-            <a href="#installation-api-back-end"> Back-End </a>
+            Back-End
+            <a
+              href="#installation-api-back-end"
+              class="section-permalink"
+              aria-label="Link to this section"
+              >#</a
+            >
           </h3>
 
           <p class="!mt-4">
             Obtain a personal access token (fine-grained) with read-only access to the
-            <a class="underline" href="https://github.com/truereviewer/sdk" target="_blank"
+            <a
+              class="underline"
+              href="https://github.com/truereviewer/sdk"
+              target="_blank"
+              rel="noopener"
               >Reviewer sdk repository
             </a>
             &nbsp; as described in
-            <a class="underline" href="#installation-step1">step-1</a>.
+            <a
+              class="underline"
+              href="#installation-step1"
+              aria-label="Step 1 of the Monolithic installation"
+              >step-1</a
+            >.
           </p>
 
           <p class="!mt-4">
             The steps
-            <a class="text-[var(--main-text-color)] font-bold" href="#installation-step1">Step-1</a
+            <a
+              class="text-[var(--main-text-color)] font-bold"
+              href="#installation-step1"
+              aria-label="Step 1 of the Monolithic installation for the API back-end"
+              >Step-1</a
             >,
-            <a class="text-[var(--main-text-color)] font-bold" href="#installation-step2">Step-2</a
+            <a
+              class="text-[var(--main-text-color)] font-bold"
+              href="#installation-step2"
+              aria-label="Step 2 of the Monolithic installation for the API back-end"
+              >Step-2</a
             >,
-            <a class="text-[var(--main-text-color)] font-bold" href="#installation-step3">Step-3</a
+            <a
+              class="text-[var(--main-text-color)] font-bold"
+              href="#installation-step3"
+              aria-label="Step 3 of the Monolithic installation for the API back-end"
+              >Step-3</a
             >,
-            <a class="text-[var(--main-text-color)] font-bold" href="#installation-step4">Step-4</a
+            <a
+              class="text-[var(--main-text-color)] font-bold"
+              href="#installation-step4"
+              aria-label="Step 4 of the Monolithic installation for the API back-end"
+              >Step-4</a
             >,
-            <a class="text-[var(--main-text-color)] font-bold" href="#installation-step5">Step-5</a>
+            <a
+              class="text-[var(--main-text-color)] font-bold"
+              href="#installation-step5"
+              aria-label="Step 5 of the Monolithic installation for the API back-end"
+              >Step-5</a
+            >
             and
-            <a class="text-[var(--main-text-color)] font-bold" href="#installation-step7">Step-7</a>
+            <a
+              class="text-[var(--main-text-color)] font-bold"
+              href="#installation-step7"
+              aria-label="Step 7 of the Monolithic installation for the API back-end"
+              >Step-7</a
+            >
             should be followed in order.
           </p>
 
           <div>
             <p class="!mt-4">
-              <a class="text-[var(--main-text-color)] font-bold" href="#installation-step4"
+              <a
+                class="text-[var(--main-text-color)] font-bold"
+                href="#installation-step4"
+                aria-label="Step 4 of the Monolithic installation for the API back-end"
                 >Step-4</a
               >
               is slighly differ.
@@ -268,14 +456,26 @@
       </div>
       <div class="space-y-6 !mt-12">
         <h3 id="installation-production" class="mb-2 !text-3xl">
-          <a href="#installation-production"> Production </a>
+          Production
+          <a
+            href="#installation-production"
+            class="section-permalink"
+            aria-label="Link to this section"
+            >#</a
+          >
         </h3>
         <p>This section will guide you for the production deployment.</p>
       </div>
 
       <div class="space-y-2 !mt-6">
         <h3 id="installation-production-shared-hosting" class="mb-2">
-          <a href="#installation-production-shared-hosting"> Shared Hosting </a>
+          Shared Hosting
+          <a
+            href="#installation-production-shared-hosting"
+            class="section-permalink"
+            aria-label="Link to this section"
+            >#</a
+          >
         </h3>
         <p>
           You don't need to to do anything particularly. You're good to go as long as you copy
@@ -285,7 +485,13 @@
 
       <div class="space-y-2 !mt-6">
         <h3 id="installation-production-vps" class="mb-4">
-          <a href="#installation-production-vps"> VPS </a>
+          VPS
+          <a
+            href="#installation-production-vps"
+            class="section-permalink"
+            aria-label="Link to this section"
+            >#</a
+          >
         </h3>
         <h4>Prerequisites</h4>
         <ul class="!mb-6 list-disc list-inside">
@@ -296,7 +502,12 @@
         <div class="!mb-8">
           <p>
             If you're using a VPS, make sure to complete
-            <a class="text-[var(--main-text-color)] font-bold" href="#installation-step2">Step-2</a>
+            <a
+              class="text-[var(--main-text-color)] font-bold"
+              aria-label="Step 2 of the Monolithic installation for the VPS deployment"
+              href="#installation-step2"
+              >Step-2</a
+            >
             before installing composer dependencies. You can easily do this by automating a post
             deployment task as simillar following.
           </p>
@@ -305,8 +516,10 @@
 
         <p class="!mb-8">
           After that, schedule the post-installation (one time after a new deployment) command:
-          <CodeBlock language="bash" code="php artisan reviewer:setup" />
         </p>
+        <div>
+          <CodeBlock language="bash" code="php artisan reviewer:setup" />
+        </div>
 
         <AlertComponent type="notice">
           <p>

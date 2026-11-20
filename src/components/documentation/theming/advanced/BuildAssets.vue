@@ -1,6 +1,6 @@
 <template>
   <div id="theming-buildAssets">
-    <h3><a href="#theming-buildAssets">Build Assets</a></h3>
+    <h3>Build Assets</h3>
     <p>
       Before begin you should
       <a class="underline" href="#theming-publishAssets"> publish commenter views. </a>
@@ -9,11 +9,22 @@
     <div class="space-y-4 [&_div>h4]:mb-4">
       <div>
         <h4 id="theming-publishAssets-step1">
-          <a href="#theming-publishAssets-step1">Step-1</a>
+          Step-1
+          <a
+            href="#theming-publishAssets-step1"
+            class="section-permalink"
+            aria-label="Link to this section"
+            >#</a
+          >
         </h4>
         <p>
           Install and setup tailwind css. You can do that by following
-          <a class="underline" href="https://tailwindcss.com/docs/guides/laravel" target="_blank">
+          <a
+            class="underline"
+            href="https://tailwindcss.com/docs/guides/laravel"
+            target="_blank"
+            rel="noopener"
+          >
             documentation.
           </a>
         </p>
@@ -21,7 +32,13 @@
 
       <div>
         <h4 id="theming-publishAssets-step2">
-          <a href="#theming-publishAssets-step2">Step-2</a>
+          Step-2
+          <a
+            href="#theming-publishAssets-step2"
+            class="section-permalink"
+            aria-label="Link to this section"
+            >#</a
+          >
         </h4>
         <p>
           Add following reviewer front-end dependencies in
@@ -35,7 +52,13 @@
 
       <div>
         <h4 id="theming-publishAssets-step3">
-          <a href="#theming-publishAssets-step3">Step-3</a>
+          Step-3
+          <a
+            href="#theming-publishAssets-step3"
+            class="section-permalink"
+            aria-label="Link to this section"
+            >#</a
+          >
         </h4>
         <p>Create <code class="code-inline">tsconfig.json</code> file. and add following.</p>
         <CodeBlock language="js" :code="tsconfig" />
@@ -43,7 +66,13 @@
 
       <div>
         <h4 id="theming-publishAssets-step4">
-          <a href="#theming-publishAssets-step4">Step-4</a>
+          Step-4
+          <a
+            href="#theming-publishAssets-step4"
+            class="section-permalink"
+            aria-label="Link to this section"
+            >#</a
+          >
         </h4>
         <p>
           Finally your <code class="code-inline">vite.config.js</code> should have following
@@ -54,7 +83,13 @@
 
       <div>
         <h4 id="theming-publishAssets-step5">
-          <a href="#theming-publishAssets-step5">Step-5</a>
+          Step-5
+          <a
+            href="#theming-publishAssets-step5"
+            class="section-permalink"
+            aria-label="Link to this section"
+            >#</a
+          >
         </h4>
         <p>Finally build the assets.</p>
         <CodeBlock language="js" code="npm run build" />

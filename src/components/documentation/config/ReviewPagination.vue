@@ -1,19 +1,31 @@
 <template>
   <DocumentationSection id="config-pagination">
-    <template #header><a href="#config-pagination">Pagination</a></template>
+    <template #header> Pagination </template>
     <template #content>
       <p>Reviews are paginated by page. Reviewer support both page and infinite paginations.</p>
       <div class="space-y-12">
         <div class="space-y-2">
           <h3 id="config-pagePagination">
-            <a href="#config-pagePagination">Page Pagination</a>
+            Page Pagination
+            <a
+              href="#config-pagePagination"
+              class="section-permalink"
+              aria-label="Link to this section"
+              >#</a
+            >
           </h3>
           <p>Page numbers are displayed.</p>
           <CodeBlock language="javascript" :code="page" />
         </div>
         <div class="space-y-2">
           <h3 id="config-scrollPagination">
-            <a href="#config-scrollPagination">Infnite Pagination</a>
+            Infinite Pagination
+            <a
+              href="#config-scrollPagination"
+              class="section-permalink"
+              aria-label="Link to this section"
+              >#</a
+            >
           </h3>
           <p>
             Load more button is displayed. Performance increase as
@@ -21,6 +33,7 @@
               class="font-bold"
               href="https://laravel.com/docs/11.x/pagination#cursor-pagination"
               target="_blank"
+              rel="noopener"
               >cursor pagination</a
             >
             is used.
