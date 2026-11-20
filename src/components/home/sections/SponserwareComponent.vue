@@ -21,7 +21,7 @@ function showInfoDialog() {
             <button
               ref="dialogActivator"
               type="button"
-              class="absolute -top-1 -right-4 p-0 m-0 border-none bg-transparent"
+              class="absolute -top-4 -right-5 p-0 m-0 border-none bg-transparent"
               aria-label="What is sponsorware?"
               @click="showInfoDialog"
             >
@@ -29,7 +29,6 @@ function showInfoDialog() {
                 class="hover:cursor-pointer dark:text-[var(--dark-text-color)]"
                 icon="$information"
                 size="1.4rem"
-                color="black"
                 aria-hidden="true"
               />
             </button>
