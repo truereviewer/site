@@ -9,12 +9,16 @@ const router = createRouter({
   linkExactActiveClass: 'border-b border-white',
   history: createWebHistory(import.meta.env.BASE_URL),
   scrollBehavior(to) {
-    if (to.hash) {
-      const elm = document.querySelector(to.hash)
-      setTimeout(() => {
-        elm?.scrollIntoView()
-      }, 1500)
-    }
+    if (!to.hash) return
+    // Hash targets mount with the lazy-loaded documentation sections, so the
+    // lookup has to happen after the delay rather than before navigation settles.
+    setTimeout(() => {
+      const target = document.getElementById(decodeURIComponent(to.hash.slice(1)))
+      if (!target) return
+      target.scrollIntoView()
+      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
+      target.focus({ preventScroll: true })
+    }, 1500)
   },
   routes: [
     {

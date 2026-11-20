@@ -36,11 +36,11 @@ body {
   h2,
   h3,
   h4 {
-
     font-family: 'Inter', Arial, sans-serif;
-    }
+  }
 
-  h1,h2 {
+  h1,
+  h2 {
     color: var(--main-text-color) !important;
   }
 
@@ -55,6 +55,39 @@ body {
 }
 
 @layer utilities {
+  .skip-link {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    z-index: 9999;
+  }
+
+  .skip-link:focus {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    clip-path: none;
+    padding: 0.5rem 1rem;
+    background-color: Canvas;
+    color: LinkText;
+    border: 2px solid CanvasText;
+    border-radius: 0.5rem;
+    font-weight: 600;
+  }
+
+  :focus-visible {
+    outline: 3px solid CanvasText;
+    outline-offset: 2px;
+  }
+
   .main-text-color {
     color: var(--main-text-color);
   }
@@ -115,13 +148,10 @@ h4 {
   @apply mt-4;
 }
 
-.documentation h3 {
-  @apply cursor-pointer;
-}
-
-.documentation h3::before,
-h4::before {
+.documentation h3:not(:has(.section-permalink))::before,
+.documentation h4:not(:has(.section-permalink))::before {
   content: '#';
+  alt: '';
   margin-right: 4px;
 }
 
@@ -174,6 +204,23 @@ h4::before {
   margin-top: 0 !important;
 }
 
+/* The library only reveals the copy control on hover, which leaves keyboard
+   users with an invisible focus target. */
+.v-code-block--code-copy-button:focus-within {
+  opacity: 1;
+}
+
 .router-link-active {
   border-bottom: 1px solid var(--primary-bg-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

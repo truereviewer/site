@@ -11,7 +11,7 @@
     </header>
     <div class="flex">
       <SideBar />
-      <main class="w-full xl:w-[75%] mt-4 space-y-8">
+      <main id="main" class="w-full xl:w-[75%] mt-4 space-y-8">
         <h1 class="mt-6 mb-2 px-4 lg:!px-16 text-[var(--main-text-color)]">
           TrueReviewer Documentation
         </h1>

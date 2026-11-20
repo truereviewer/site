@@ -1,5 +1,5 @@
 <template>
-  <main class="antialiased">
+  <main id="main" class="antialiased">
     <div class="prose lg:prose-lg xl:prose-xl dark:prose-invert max-w-none overflow-hidden">
       <HeaderSection />
       <DemoVideo />
@@ -12,10 +12,10 @@
       <TechnologiesComponent />
       <SponserwareComponent />
       <FrequentlyAskedQuestions />
-      <FooterComponent />
     </div>
-    <TopButtonNavigation />
   </main>
+  <FooterComponent />
+  <TopButtonNavigation />
 </template>
 
 <script setup lang="ts">

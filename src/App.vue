@@ -5,8 +5,9 @@ import BlackFridayComponent from '@/components/BlackFridayComponent.vue'
 </script>
 
 <template>
-  <BlackFridayComponent />
+  <a class="skip-link" href="#main">Skip to main content</a>
   <RouterView />
+  <BlackFridayComponent />
 </template>
 
 <style scoped>
