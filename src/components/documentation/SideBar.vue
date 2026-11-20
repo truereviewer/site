@@ -1,12 +1,17 @@
 <template>
-  <aside ref="sideBar" class="xl:w-[25%] text-base">
-    <div
+  <aside ref="sideBar" aria-label="Documentation" class="xl:w-[25%] text-base">
+    <button
       v-if="!show"
       ref="showButton"
-      :class="['absolute w-8 top-18 right-2 z-[300]', { 'opacity-0': show }]"
+      type="button"
+      class="absolute w-8 top-18 right-2 z-[300] p-0 m-0 border-none bg-transparent cursor-pointer"
+      aria-label="Open documentation navigation"
+      aria-controls="doc-nav"
+      :aria-expanded="show"
+      @click="openNav"
     >
-      <img src="/src/assets/icons/right-arrow.svg" alt="menu" />
-    </div>
+      <img class="pointer-events-none" src="/src/assets/icons/right-arrow.svg" alt="" />
+    </button>
     <div
       :class="[
         'fixed w-full z-[350] top-0 xl:top-auto sm:w-[75%] md:w-[50%] xl:w-[25%] transition-all',
@@ -14,19 +19,31 @@
       ]"
     >
       <nav
+        id="doc-nav"
+        aria-label="Documentation sections"
+        :aria-hidden="show ? undefined : 'true'"
+        :inert="show ? undefined : true"
         :class="[
           'relative overflow-scroll w-full top-0 right-0 z-50 xl:static dark:bg-[var(--dark-bg-color)] bg-gray-100 xl:bg-white h-svh pb-16 transition-all',
           { '!w-0 opacity-0': !show }
         ]"
       >
-        <div v-if="show" @click="show = false" class="flex justify-end p-2 !m-0 xl:hidden">
-          <img class="w-6 !m-0" src="/src/assets/icons/cancel.svg" alt="Cancel" />
-        </div>
+        <button
+          v-if="show"
+          type="button"
+          class="flex justify-end p-2 !m-0 xl:hidden w-full border-none bg-transparent cursor-pointer"
+          aria-label="Close documentation navigation"
+          @click="closeNav"
+        >
+          <img class="w-6 !m-0 pointer-events-none" src="/src/assets/icons/cancel.svg" alt="" />
+        </button>
 
         <div class="flex justify-left pl-8 py-8 text-wrap">
           <div class="space-y-6">
             <div class="flex flex-col">
-              <a class="no-underline main-text-color font-bold">Getting Started </a>
+              <span role="heading" aria-level="2" class="no-underline main-text-color font-bold"
+                >Getting Started
+              </span>
               <div class="mt-2">
                 <div class="ml-2 mb-2">
                   <a
@@ -34,7 +51,9 @@
                       'text-[var(--main-text-color)]': currentSection === '#requirements'
                     }"
                     href="#requirements"
-                    ><span v-if="currentSection === '#requirements'" class="mr-1">#</span
+                    :aria-current="currentSection === '#requirements' ? 'true' : undefined"
+                    ><span v-if="currentSection === '#requirements'" class="mr-1" aria-hidden="true"
+                      >#</span
                     ><span>Requirements</span></a
                   >
                 </div>
@@ -44,7 +63,9 @@
                       'text-[var(--main-text-color)]': currentSection === '#installation'
                     }"
                     href="#installation"
-                    ><span v-if="currentSection === '#installation'" class="mr-1">#</span
+                    :aria-current="currentSection === '#installation' ? 'true' : undefined"
+                    ><span v-if="currentSection === '#installation'" class="mr-1" aria-hidden="true"
+                      >#</span
                     ><span>Installation</span></a
                   >
                 </div>
@@ -56,7 +77,13 @@
                           currentSection === '#installation-monolithic'
                       }"
                       href="#installation-monolithic"
-                      ><span v-if="currentSection === '#installation-monolithic'" class="mr-1"
+                      :aria-current="
+                        currentSection === '#installation-monolithic' ? 'true' : undefined
+                      "
+                      ><span
+                        v-if="currentSection === '#installation-monolithic'"
+                        class="mr-1"
+                        aria-hidden="true"
                         >#</span
                       ><span>Monolithic</span></a
                     >
@@ -68,7 +95,12 @@
                           'text-[var(--main-text-color)]': currentSection === '#installation-api'
                         }"
                         href="#installation-api"
-                        ><span v-if="currentSection === '#installation-api'" class="mr-1">#</span
+                        :aria-current="currentSection === '#installation-api' ? 'true' : undefined"
+                        ><span
+                          v-if="currentSection === '#installation-api'"
+                          class="mr-1"
+                          aria-hidden="true"
+                          >#</span
                         ><span>API</span></a
                       >
                     </div>
@@ -79,7 +111,13 @@
                             currentSection === '#installation-api-front-end'
                         }"
                         href="#installation-api-front-end"
-                        ><span v-if="currentSection === '#installation-api-front-end'" class="mr-1"
+                        :aria-current="
+                          currentSection === '#installation-api-front-end' ? 'true' : undefined
+                        "
+                        ><span
+                          v-if="currentSection === '#installation-api-front-end'"
+                          class="mr-1"
+                          aria-hidden="true"
                           >#</span
                         ><span>Front-End</span></a
                       >
@@ -89,7 +127,13 @@
                             currentSection === '#installation-api-back-end'
                         }"
                         href="#installation-api-back-end"
-                        ><span v-if="currentSection === '#installation-api-back-end'" class="mr-1"
+                        :aria-current="
+                          currentSection === '#installation-api-back-end' ? 'true' : undefined
+                        "
+                        ><span
+                          v-if="currentSection === '#installation-api-back-end'"
+                          class="mr-1"
+                          aria-hidden="true"
                           >#</span
                         ><span>Back-End</span></a
                       >
@@ -102,42 +146,59 @@
                           currentSection === '#installation-production'
                       }"
                       href="#installation-production"
-                      ><span v-if="currentSection === '#installation-production'" class="mr-1"
+                      :aria-current="
+                        currentSection === '#installation-production' ? 'true' : undefined
+                      "
+                      ><span
+                        v-if="currentSection === '#installation-production'"
+                        class="mr-1"
+                        aria-hidden="true"
                         >#</span
                       ><span>Production</span></a
                     >
-                  </li>
 
-                  <ul class="ml-2 mt-2 space-y-2 text-sm">
-                    <li>
-                      <a
-                        :class="{
-                          'text-[var(--main-text-color)]':
+                    <ul class="ml-2 mt-2 space-y-2 text-sm">
+                      <li>
+                        <a
+                          :class="{
+                            'text-[var(--main-text-color)]':
+                              currentSection === '#installation-production-shared-hosting'
+                          }"
+                          href="#installation-production-shared-hosting"
+                          :aria-current="
                             currentSection === '#installation-production-shared-hosting'
-                        }"
-                        href="#installation-production-shared-hosting"
-                        ><span
-                          v-if="currentSection === '#installation-production-shared-hosting'"
-                          class="mr-1"
-                          >#</span
-                        ><span>Shared Hosting</span></a
-                      >
-                    </li>
-                  </ul>
-                  <ul class="ml-2 mt-2 space-y-2 text-sm">
-                    <li>
-                      <a
-                        :class="{
-                          'text-[var(--main-text-color)]':
-                            currentSection === '#installation-production-vps'
-                        }"
-                        href="#installation-production-vps"
-                        ><span v-if="currentSection === '#installation-production-vps'" class="mr-1"
-                          >#</span
-                        ><span>VPS</span></a
-                      >
-                    </li>
-                  </ul>
+                              ? 'true'
+                              : undefined
+                          "
+                          ><span
+                            v-if="currentSection === '#installation-production-shared-hosting'"
+                            class="mr-1"
+                            >#</span
+                          ><span>Shared Hosting</span></a
+                        >
+                      </li>
+                    </ul>
+                    <ul class="ml-2 mt-2 space-y-2 text-sm">
+                      <li>
+                        <a
+                          :class="{
+                            'text-[var(--main-text-color)]':
+                              currentSection === '#installation-production-vps'
+                          }"
+                          href="#installation-production-vps"
+                          :aria-current="
+                            currentSection === '#installation-production-vps' ? 'true' : undefined
+                          "
+                          ><span
+                            v-if="currentSection === '#installation-production-vps'"
+                            class="mr-1"
+                            aria-hidden="true"
+                            >#</span
+                          ><span>VPS</span></a
+                        >
+                      </li>
+                    </ul>
+                  </li>
                 </ul>
                 <ul class="ml-2 mt-2 space-y-2">
                   <li>
@@ -146,7 +207,12 @@
                         'text-[var(--main-text-color)]': currentSection === '#troubleShooting'
                       }"
                       href="#troubleShooting"
-                      ><span v-if="currentSection === '#troubleShooting'" class="mr-1">#</span
+                      :aria-current="currentSection === '#troubleShooting' ? 'true' : undefined"
+                      ><span
+                        v-if="currentSection === '#troubleShooting'"
+                        class="mr-1"
+                        aria-hidden="true"
+                        >#</span
                       ><span>Troubleshooting</span></a
                     >
                   </li>
@@ -155,13 +221,17 @@
             </div>
 
             <div class="flex flex-col">
-              <a class="no-underline main-text-color font-bold">Basics </a>
+              <span role="heading" aria-level="2" class="no-underline main-text-color font-bold"
+                >Basics
+              </span>
               <div class="mt-2">
                 <div class="ml-2">
                   <a
                     :class="{ 'text-[var(--main-text-color)]': currentSection === '#components' }"
                     href="#components"
-                    ><span v-if="currentSection === '#components'" class="mr-1">#</span
+                    :aria-current="currentSection === '#components' ? 'true' : undefined"
+                    ><span v-if="currentSection === '#components'" class="mr-1" aria-hidden="true"
+                      >#</span
                     ><span>Componets</span></a
                   >
                 </div>
@@ -172,7 +242,12 @@
                         'text-[var(--main-text-color)]': currentSection === '#components-widget'
                       }"
                       href="#components-widget"
-                      ><span v-if="currentSection === '#components-widget'" class="mr-1">#</span
+                      :aria-current="currentSection === '#components-widget' ? 'true' : undefined"
+                      ><span
+                        v-if="currentSection === '#components-widget'"
+                        class="mr-1"
+                        aria-hidden="true"
+                        >#</span
                       ><span>Widget</span></a
                     >
                   </li>
@@ -183,7 +258,13 @@
                           currentSection === '#components-ratingDistribution'
                       }"
                       href="#components-ratingDistribution"
-                      ><span v-if="currentSection === '#components-ratingDistribution'" class="mr-1"
+                      :aria-current="
+                        currentSection === '#components-ratingDistribution' ? 'true' : undefined
+                      "
+                      ><span
+                        v-if="currentSection === '#components-ratingDistribution'"
+                        class="mr-1"
+                        aria-hidden="true"
                         >#</span
                       ><span>Rating Distribution</span></a
                     >
@@ -195,30 +276,40 @@
                           currentSection === '#components-subRatingDistribution'
                       }"
                       href="#components-subRatingDistribution"
+                      :aria-current="
+                        currentSection === '#components-subRatingDistribution' ? 'true' : undefined
+                      "
                       ><span
                         v-if="currentSection === '#components-subRatingDistribution'"
                         class="mr-1"
                         >#</span
                       ><span>Sub Rating Distribution</span></a
                     >
-                  </li>
 
-                  <ul class="ml-2 mt-2 space-y-2 text-sm">
-                    <li>
-                      <a
-                        :class="{
-                          'text-[var(--main-text-color)]':
+                    <ul class="ml-2 mt-2 space-y-2 text-sm">
+                      <li>
+                        <a
+                          :class="{
+                            'text-[var(--main-text-color)]':
+                              currentSection === '#components-subRatingDistribution-customTypes'
+                          }"
+                          href="#components-subRatingDistribution-customTypes"
+                          :aria-current="
                             currentSection === '#components-subRatingDistribution-customTypes'
-                        }"
-                        href="#components-subRatingDistribution-customTypes"
-                        ><span
-                          v-if="currentSection === '#components-subRatingDistribution-customTypes'"
-                          class="mr-1"
-                          >#</span
-                        ><span>Customize Types</span></a
-                      >
-                    </li>
-                  </ul>
+                              ? 'true'
+                              : undefined
+                          "
+                          ><span
+                            v-if="
+                              currentSection === '#components-subRatingDistribution-customTypes'
+                            "
+                            class="mr-1"
+                            >#</span
+                          ><span>Customize Types</span></a
+                        >
+                      </li>
+                    </ul>
+                  </li>
 
                   <li>
                     <a
@@ -227,7 +318,13 @@
                           currentSection === '#components-mediaGallery'
                       }"
                       href="#components-mediaGallery"
-                      ><span v-if="currentSection === '#components-mediaGallery'" class="mr-1"
+                      :aria-current="
+                        currentSection === '#components-mediaGallery' ? 'true' : undefined
+                      "
+                      ><span
+                        v-if="currentSection === '#components-mediaGallery'"
+                        class="mr-1"
+                        aria-hidden="true"
                         >#</span
                       ><span>Media Gallery</span></a
                     >
@@ -239,7 +336,14 @@
                         'text-[var(--main-text-color)]': currentSection === '#components-reviewList'
                       }"
                       href="#components-reviewList"
-                      ><span v-if="currentSection === '#components-reviewList'" class="mr-1">#</span
+                      :aria-current="
+                        currentSection === '#components-reviewList' ? 'true' : undefined
+                      "
+                      ><span
+                        v-if="currentSection === '#components-reviewList'"
+                        class="mr-1"
+                        aria-hidden="true"
+                        >#</span
                       ><span>Review List</span></a
                     >
                   </li>
@@ -250,7 +354,12 @@
                         'text-[var(--main-text-color)]': currentSection === '#components-reviewer'
                       }"
                       href="#components-reviewer"
-                      ><span v-if="currentSection === '#components-reviewer'" class="mr-1">#</span
+                      :aria-current="currentSection === '#components-reviewer' ? 'true' : undefined"
+                      ><span
+                        v-if="currentSection === '#components-reviewer'"
+                        class="mr-1"
+                        aria-hidden="true"
+                        >#</span
                       ><span>Reviewer</span></a
                     >
                   </li>
@@ -259,7 +368,9 @@
             </div>
 
             <div class="flex flex-col">
-              <a class="no-underline main-text-color font-bold">Config</a>
+              <span role="heading" aria-level="2" class="no-underline main-text-color font-bold"
+                >Config</span
+              >
               <ul class="mt-2 ml-2 space-y-2">
                 <li>
                   <a
@@ -267,7 +378,12 @@
                       'text-[var(--main-text-color)]': currentSection === '#config-publish'
                     }"
                     href="#config-publish"
-                    ><span v-if="currentSection === '#config-publish'" class="mr-1">#</span
+                    :aria-current="currentSection === '#config-publish' ? 'true' : undefined"
+                    ><span
+                      v-if="currentSection === '#config-publish'"
+                      class="mr-1"
+                      aria-hidden="true"
+                      >#</span
                     ><span>Publish</span></a
                   >
                 </li>
@@ -278,7 +394,9 @@
                       'text-[var(--main-text-color)]': currentSection === '#config-table'
                     }"
                     href="#config-table"
-                    ><span v-if="currentSection === '#config-table'" class="mr-1">#</span
+                    :aria-current="currentSection === '#config-table' ? 'true' : undefined"
+                    ><span v-if="currentSection === '#config-table'" class="mr-1" aria-hidden="true"
+                      >#</span
                     ><span>Change table/model</span></a
                   >
                 </li>
@@ -289,7 +407,12 @@
                       'text-[var(--main-text-color)]': currentSection === '#config-decimalRating'
                     }"
                     href="#config-decimalRating"
-                    ><span v-if="currentSection === '#config-decimalRating'" class="mr-1">#</span
+                    :aria-current="currentSection === '#config-decimalRating' ? 'true' : undefined"
+                    ><span
+                      v-if="currentSection === '#config-decimalRating'"
+                      class="mr-1"
+                      aria-hidden="true"
+                      >#</span
                     ><span>Decimal Rating</span></a
                   >
                 </li>
@@ -300,7 +423,12 @@
                       'text-[var(--main-text-color)]': currentSection === '#config-subRating'
                     }"
                     href="#config-subRating"
-                    ><span v-if="currentSection === '#config-subRating'" class="mr-1">#</span
+                    :aria-current="currentSection === '#config-subRating' ? 'true' : undefined"
+                    ><span
+                      v-if="currentSection === '#config-subRating'"
+                      class="mr-1"
+                      aria-hidden="true"
+                      >#</span
                     ><span>Sub Rating Types</span></a
                   >
                 </li>
@@ -311,52 +439,74 @@
                       'text-[var(--main-text-color)]': currentSection === '#config-media'
                     }"
                     href="#config-media"
-                    ><span v-if="currentSection === '#config-media'" class="mr-1">#</span
+                    :aria-current="currentSection === '#config-media' ? 'true' : undefined"
+                    ><span v-if="currentSection === '#config-media'" class="mr-1" aria-hidden="true"
+                      >#</span
                     ><span>Media</span></a
                   >
+
+                  <ul class="ml-2 mt-2 space-y-2 text-sm">
+                    <li>
+                      <a
+                        :class="{
+                          'text-[var(--main-text-color)]': currentSection === '#config-mediaSize'
+                        }"
+                        href="#config-mediaSize"
+                        :aria-current="currentSection === '#config-mediaSize' ? 'true' : undefined"
+                        ><span
+                          v-if="currentSection === '#config-mediaSize'"
+                          class="mr-1"
+                          aria-hidden="true"
+                          >#</span
+                        ><span>Media Size</span></a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        :class="{
+                          'text-[var(--main-text-color)]': currentSection === '#config-mediaType'
+                        }"
+                        href="#config-mediaType"
+                        :aria-current="currentSection === '#config-mediaType' ? 'true' : undefined"
+                        ><span
+                          v-if="currentSection === '#config-mediaType'"
+                          class="mr-1"
+                          aria-hidden="true"
+                          >#</span
+                        ><span>Media Types</span></a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        :class="{
+                          'text-[var(--main-text-color)]': currentSection === '#config-mediaLimit'
+                        }"
+                        href="#config-mediaLimit"
+                        :aria-current="currentSection === '#config-mediaLimit' ? 'true' : undefined"
+                        ><span
+                          v-if="currentSection === '#config-mediaLimit'"
+                          class="mr-1"
+                          aria-hidden="true"
+                          >#</span
+                        ><span>Media Limit</span></a
+                      >
+                    </li>
+                  </ul>
                 </li>
 
-                <ul class="ml-2 mt-2 space-y-2 text-sm">
-                  <li>
-                    <a
-                      :class="{
-                        'text-[var(--main-text-color)]': currentSection === '#config-mediaSize'
-                      }"
-                      href="#config-mediaSize"
-                      ><span v-if="currentSection === '#config-mediaSize'" class="mr-1">#</span
-                      ><span>Media Size</span></a
-                    >
-                  </li>
-                  <li>
-                    <a
-                      :class="{
-                        'text-[var(--main-text-color)]': currentSection === '#config-mediaType'
-                      }"
-                      href="#config-mediaType"
-                      ><span v-if="currentSection === '#config-mediaType'" class="mr-1">#</span
-                      ><span>Media Types</span></a
-                    >
-                  </li>
-                  <li>
-                    <a
-                      :class="{
-                        'text-[var(--main-text-color)]': currentSection === '#config-mediaLimit'
-                      }"
-                      href="#config-mediaLimit"
-                      ><span v-if="currentSection === '#config-mediaLimit'" class="mr-1">#</span
-                      ><span>Media Limit</span></a
-                    >
-                  </li>
-                </ul>
-
-                <div class="mt-2">
+                <li class="mt-2">
                   <div>
                     <a
                       :class="{
                         'text-[var(--main-text-color)]': currentSection === '#config-pagination'
                       }"
                       href="#config-pagination"
-                      ><span v-if="currentSection === '#config-pagination'" class="mr-1">#</span
+                      :aria-current="currentSection === '#config-pagination' ? 'true' : undefined"
+                      ><span
+                        v-if="currentSection === '#config-pagination'"
+                        class="mr-1"
+                        aria-hidden="true"
+                        >#</span
                       ><span>Pagination</span></a
                     >
                   </div>
@@ -368,7 +518,13 @@
                             currentSection === '#config-pagePagination'
                         }"
                         href="#config-pagePagination"
-                        ><span v-if="currentSection === '#config-pagePagination'" class="mr-1"
+                        :aria-current="
+                          currentSection === '#config-pagePagination' ? 'true' : undefined
+                        "
+                        ><span
+                          v-if="currentSection === '#config-pagePagination'"
+                          class="mr-1"
+                          aria-hidden="true"
                           >#</span
                         ><span>Page Pagination</span></a
                       >
@@ -381,13 +537,19 @@
                             currentSection === '#config-scrollPagination'
                         }"
                         href="#config-scrollPagination"
-                        ><span v-if="currentSection === '#config-scrollPagination'" class="mr-1"
+                        :aria-current="
+                          currentSection === '#config-scrollPagination' ? 'true' : undefined
+                        "
+                        ><span
+                          v-if="currentSection === '#config-scrollPagination'"
+                          class="mr-1"
+                          aria-hidden="true"
                           >#</span
                         ><span>Infinite Pagination</span></a
                       >
                     </li>
                   </ul>
-                </div>
+                </li>
 
                 <li>
                   <a
@@ -395,7 +557,12 @@
                       'text-[var(--main-text-color)]': currentSection === '#config-permissions'
                     }"
                     href="#config-permissions"
-                    ><span v-if="currentSection === '#config-permissions'" class="mr-1">#</span
+                    :aria-current="currentSection === '#config-permissions' ? 'true' : undefined"
+                    ><span
+                      v-if="currentSection === '#config-permissions'"
+                      class="mr-1"
+                      aria-hidden="true"
+                      >#</span
                     ><span>Permissions</span></a
                   >
                 </li>
@@ -406,7 +573,12 @@
                       'text-[var(--main-text-color)]': currentSection === '#config-otherOptions'
                     }"
                     href="#config-otherOptions"
-                    ><span v-if="currentSection === '#config-otherOptions'" class="mr-1">#</span
+                    :aria-current="currentSection === '#config-otherOptions' ? 'true' : undefined"
+                    ><span
+                      v-if="currentSection === '#config-otherOptions'"
+                      class="mr-1"
+                      aria-hidden="true"
+                      >#</span
                     ><span>Other Options</span></a
                   >
                 </li>
@@ -414,7 +586,9 @@
             </div>
 
             <div class="flex flex-col">
-              <a class="no-underline main-text-color font-bold">Theming </a>
+              <span role="heading" aria-level="2" class="no-underline main-text-color font-bold"
+                >Theming
+              </span>
               <ul class="mt-2 space-y-2">
                 <li class="ml-2">
                   <a
@@ -422,48 +596,76 @@
                       'text-[var(--main-text-color)]': currentSection === '#theming-basics'
                     }"
                     href="#theming-basics"
-                    ><span v-if="currentSection === '#theming-basics'" class="mr-1">#</span
+                    :aria-current="currentSection === '#theming-basics' ? 'true' : undefined"
+                    ><span
+                      v-if="currentSection === '#theming-basics'"
+                      class="mr-1"
+                      aria-hidden="true"
+                      >#</span
                     ><span>Basics</span></a
                   >
+
+                  <ul class="ml-4 mt-2 space-y-2 text-sm">
+                    <li class="ml-2">
+                      <a
+                        :class="{
+                          'text-[var(--main-text-color)]':
+                            currentSection === '#theming-basics-preset'
+                        }"
+                        href="#theming-basics-preset"
+                        :aria-current="
+                          currentSection === '#theming-basics-preset' ? 'true' : undefined
+                        "
+                        ><span
+                          v-if="currentSection === '#theming-basics-preset'"
+                          class="mr-1"
+                          aria-hidden="true"
+                          >#</span
+                        ><span>Preset</span></a
+                      >
+                    </li>
+                  </ul>
+                  <ul class="ml-4 mt-2 space-y-2 text-sm">
+                    <li class="ml-2">
+                      <a
+                        :class="{
+                          'text-[var(--main-text-color)]':
+                            currentSection === '#theming-basics-colors'
+                        }"
+                        href="#theming-basics-colors"
+                        :aria-current="
+                          currentSection === '#theming-basics-colors' ? 'true' : undefined
+                        "
+                        ><span
+                          v-if="currentSection === '#theming-basics-colors'"
+                          class="mr-1"
+                          aria-hidden="true"
+                          >#</span
+                        ><span>Colors</span></a
+                      >
+                    </li>
+                  </ul>
+                  <ul class="ml-4 mt-2 space-y-2 text-sm">
+                    <li class="ml-2">
+                      <a
+                        :class="{
+                          'text-[var(--main-text-color)]':
+                            currentSection === '#theming-basics-darkMode'
+                        }"
+                        href="#theming-basics-darkMode"
+                        :aria-current="
+                          currentSection === '#theming-basics-darkMode' ? 'true' : undefined
+                        "
+                        ><span
+                          v-if="currentSection === '#theming-basics-darkMode'"
+                          class="mr-1"
+                          aria-hidden="true"
+                          >#</span
+                        ><span>Dark Mode</span></a
+                      >
+                    </li>
+                  </ul>
                 </li>
-                <ul class="ml-4 mt-2 space-y-2 text-sm">
-                  <li class="ml-2">
-                    <a
-                      :class="{
-                        'text-[var(--main-text-color)]': currentSection === '#theming-basics-preset'
-                      }"
-                      href="#theming-basics-preset"
-                      ><span v-if="currentSection === '#theming-basics-preset'" class="mr-1">#</span
-                      ><span>Preset</span></a
-                    >
-                  </li>
-                </ul>
-                <ul class="ml-4 mt-2 space-y-2 text-sm">
-                  <li class="ml-2">
-                    <a
-                      :class="{
-                        'text-[var(--main-text-color)]': currentSection === '#theming-basics-colors'
-                      }"
-                      href="#theming-basics-colors"
-                      ><span v-if="currentSection === '#theming-basics-colors'" class="mr-1">#</span
-                      ><span>Colors</span></a
-                    >
-                  </li>
-                </ul>
-                <ul class="ml-4 mt-2 space-y-2 text-sm">
-                  <li class="ml-2">
-                    <a
-                      :class="{
-                        'text-[var(--main-text-color)]':
-                          currentSection === '#theming-basics-darkMode'
-                      }"
-                      href="#theming-basics-darkMode"
-                      ><span v-if="currentSection === '#theming-basics-darkMode'" class="mr-1"
-                        >#</span
-                      ><span>Dark Mode</span></a
-                    >
-                  </li>
-                </ul>
               </ul>
               <ul class="mt-2 space-y-2">
                 <li class="ml-2">
@@ -472,52 +674,85 @@
                       'text-[var(--main-text-color)]': currentSection === '#theming-advanced'
                     }"
                     href="#theming-advanced"
-                    ><span v-if="currentSection === '#theming-advanced'" class="mr-1">#</span
+                    :aria-current="currentSection === '#theming-advanced' ? 'true' : undefined"
+                    ><span
+                      v-if="currentSection === '#theming-advanced'"
+                      class="mr-1"
+                      aria-hidden="true"
+                      >#</span
                     ><span>Advanced</span></a
                   >
+
+                  <ul class="ml-4 mt-2 space-y-2 text-sm">
+                    <li class="ml-2">
+                      <a
+                        :class="{
+                          'text-[var(--main-text-color)]':
+                            currentSection === '#theming-frontendtech'
+                        }"
+                        href="#theming-frontendtech"
+                        :aria-current="
+                          currentSection === '#theming-frontendtech' ? 'true' : undefined
+                        "
+                        ><span
+                          v-if="currentSection === '#theming-frontendtech'"
+                          class="mr-1"
+                          aria-hidden="true"
+                          >#</span
+                        ><span>Frontend Technologies</span></a
+                      >
+                    </li>
+                    <li class="ml-2">
+                      <a
+                        :class="{
+                          'text-[var(--main-text-color)]':
+                            currentSection === '#theming-publishAssets'
+                        }"
+                        href="#theming-publishAssets"
+                        :aria-current="
+                          currentSection === '#theming-publishAssets' ? 'true' : undefined
+                        "
+                        ><span
+                          v-if="currentSection === '#theming-publishAssets'"
+                          class="mr-1"
+                          aria-hidden="true"
+                          >#</span
+                        ><span>Publish Assets</span></a
+                      >
+                    </li>
+
+                    <li class="ml-2">
+                      <a
+                        :class="{
+                          'text-[var(--main-text-color)]': currentSection === '#theming-buildAssets'
+                        }"
+                        href="#theming-buildAssets"
+                        :aria-current="
+                          currentSection === '#theming-buildAssets' ? 'true' : undefined
+                        "
+                        ><span
+                          v-if="currentSection === '#theming-buildAssets'"
+                          class="mr-1"
+                          aria-hidden="true"
+                          >#</span
+                        ><span>Build Assets</span></a
+                      >
+                    </li>
+                  </ul>
                 </li>
-
-                <ul class="ml-4 mt-2 space-y-2 text-sm">
-                  <li class="ml-2">
-                    <a
-                      :class="{
-                        'text-[var(--main-text-color)]': currentSection === '#theming-frontendtech'
-                      }"
-                      href="#theming-frontendtech"
-                      ><span v-if="currentSection === '#theming-frontendtech'" class="mr-1">#</span
-                      ><span>Frontend Technologies</span></a
-                    >
-                  </li>
-                  <li class="ml-2">
-                    <a
-                      :class="{
-                        'text-[var(--main-text-color)]': currentSection === '#theming-publishAssets'
-                      }"
-                      href="#theming-publishAssets"
-                      ><span v-if="currentSection === '#theming-publishAssets'" class="mr-1">#</span
-                      ><span>Publish Assets</span></a
-                    >
-                  </li>
-
-                  <li class="ml-2">
-                    <a
-                      :class="{
-                        'text-[var(--main-text-color)]': currentSection === '#theming-buildAssets'
-                      }"
-                      href="#theming-buildAssets"
-                      ><span v-if="currentSection === '#theming-buildAssets'" class="mr-1">#</span
-                      ><span>Build Assets</span></a
-                    >
-                  </li>
-                </ul>
-                <div class="ml-4 text-sm">
+                <li class="ml-4 text-sm">
                   <div class="ml-2">
                     <a
                       :class="{
                         'text-[var(--main-text-color)]': currentSection === '#customization'
                       }"
                       href="#customization"
-                      ><span v-if="currentSection === '#customization'" class="mr-1">#</span
+                      :aria-current="currentSection === '#customization' ? 'true' : undefined"
+                      ><span
+                        v-if="currentSection === '#customization'"
+                        class="mr-1"
+                        aria-hidden="true"
+                        >#</span
                       ><span>Customization</span></a
                     >
                   </div>
@@ -529,7 +764,13 @@
                             currentSection === '#customization-components'
                         }"
                         href="#customization-components"
-                        ><span v-if="currentSection === '#customization-components'" class="mr-1"
+                        :aria-current="
+                          currentSection === '#customization-components' ? 'true' : undefined
+                        "
+                        ><span
+                          v-if="currentSection === '#customization-components'"
+                          class="mr-1"
+                          aria-hidden="true"
                           >#</span
                         ><span>Components</span></a
                       >
@@ -541,18 +782,26 @@
                             currentSection === '#customization-presets'
                         }"
                         href="#customization-presets"
-                        ><span v-if="currentSection === '#customization-presets'" class="mr-1"
+                        :aria-current="
+                          currentSection === '#customization-presets' ? 'true' : undefined
+                        "
+                        ><span
+                          v-if="currentSection === '#customization-presets'"
+                          class="mr-1"
+                          aria-hidden="true"
                           >#</span
                         ><span>Presets</span></a
                       >
                     </li>
                   </ul>
-                </div>
+                </li>
               </ul>
             </div>
 
             <div class="flex flex-col">
-              <a class="no-underline main-text-color font-bold">AI Integration</a>
+              <span role="heading" aria-level="2" class="no-underline main-text-color font-bold"
+                >AI Integration</span
+              >
               <ul class="mt-2 space-y-2">
                 <li class="ml-2">
                   <a
@@ -560,7 +809,12 @@
                       'text-[var(--main-text-color)]': currentSection === '#ai-integration'
                     }"
                     href="#ai-integration"
-                    ><span v-if="currentSection === '#ai-integration'" class="mr-1">#</span
+                    :aria-current="currentSection === '#ai-integration' ? 'true' : undefined"
+                    ><span
+                      v-if="currentSection === '#ai-integration'"
+                      class="mr-1"
+                      aria-hidden="true"
+                      >#</span
                     ><span>Intro</span></a
                   >
                 </li>
@@ -572,13 +826,19 @@
                         currentSection === '#ai-integration-requirements'
                     }"
                     href="#ai-integration-requirements"
-                    ><span v-if="currentSection === '#ai-integration-requirements'" class="mr-1"
+                    :aria-current="
+                      currentSection === '#ai-integration-requirements' ? 'true' : undefined
+                    "
+                    ><span
+                      v-if="currentSection === '#ai-integration-requirements'"
+                      class="mr-1"
+                      aria-hidden="true"
                       >#</span
                     ><span>Requirements</span></a
                   >
                 </li>
 
-                <div class="mt-2">
+                <li class="mt-2">
                   <div class="ml-2">
                     <a
                       :class="{
@@ -586,6 +846,9 @@
                           currentSection === '#ai-integration-enable-features'
                       }"
                       href="#ai-integration-enable-features"
+                      :aria-current="
+                        currentSection === '#ai-integration-enable-features' ? 'true' : undefined
+                      "
                       ><span
                         v-if="currentSection === '#ai-integration-enable-features'"
                         class="mr-1"
@@ -601,6 +864,11 @@
                             currentSection === '#ai-integration-enable-sentiment-detector-feature'
                         }"
                         href="#ai-integration-enable-sentiment-detector-feature"
+                        :aria-current="
+                          currentSection === '#ai-integration-enable-sentiment-detector-feature'
+                            ? 'true'
+                            : undefined
+                        "
                         ><span
                           v-if="
                             currentSection === '#ai-integration-enable-sentiment-detector-feature'
@@ -617,6 +885,11 @@
                             currentSection === '#ai-integration-enable-integrty-checks'
                         }"
                         href="#ai-integration-enable-integrty-checks"
+                        :aria-current="
+                          currentSection === '#ai-integration-enable-integrty-checks'
+                            ? 'true'
+                            : undefined
+                        "
                         ><span
                           v-if="currentSection === '#ai-integration-enable-integrty-checks'"
                           class="mr-1"
@@ -625,12 +898,14 @@
                       >
                     </li>
                   </ul>
-                </div>
+                </li>
               </ul>
             </div>
 
             <div class="flex flex-col">
-              <a class="no-underline main-text-color font-bold">API</a>
+              <span role="heading" aria-level="2" class="no-underline main-text-color font-bold"
+                >API</span
+              >
               <div class="mt-2">
                 <div class="ml-2">
                   <a
@@ -638,7 +913,9 @@
                       'text-[var(--main-text-color)]': currentSection === '#api-traits'
                     }"
                     href="#api-traits"
-                    ><span v-if="currentSection === '#api-traits'" class="mr-1">#</span
+                    :aria-current="currentSection === '#api-traits' ? 'true' : undefined"
+                    ><span v-if="currentSection === '#api-traits'" class="mr-1" aria-hidden="true"
+                      >#</span
                     ><span>Traits</span></a
                   >
                   <ul class="ml-4 mt-2 space-y-2 text-sm">
@@ -649,7 +926,13 @@
                             currentSection === '#api-traits-reviewable'
                         }"
                         href="#api-traits-reviewable"
-                        ><span v-if="currentSection === '#api-traits-reviewable'" class="mr-1"
+                        :aria-current="
+                          currentSection === '#api-traits-reviewable' ? 'true' : undefined
+                        "
+                        ><span
+                          v-if="currentSection === '#api-traits-reviewable'"
+                          class="mr-1"
+                          aria-hidden="true"
                           >#</span
                         ><span>Reviewable</span></a
                       >
@@ -666,21 +949,37 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
 const route = useRoute()
 
-const show = ref<boolean>(false)
+const isWideViewport = () => document.documentElement.clientWidth >= 1280
 
-const sideBar = ref<Element>()
-const showButton = ref<Element>()
+const show = ref<boolean>(isWideViewport())
+
+const sideBar = ref<HTMLElement>()
+const showButton = ref<HTMLButtonElement>()
 
 const currentSection = computed(() => {
   return route.hash
 })
 
+function openNav() {
+  show.value = true
+  nextTick(() => document.querySelector<HTMLElement>('#doc-nav a')?.focus({ preventScroll: true }))
+}
+
+function closeNav() {
+  show.value = false
+  nextTick(() => showButton.value?.focus())
+}
+
 const onClickOutside = (event: Event) => {
+  if (isWideViewport()) {
+    return
+  }
+
   if (showButton.value?.contains(event.target as Node)) {
     show.value = true
     return
@@ -691,19 +990,35 @@ const onClickOutside = (event: Event) => {
   }
 }
 
-onMounted(() => {
-  if (document.documentElement.clientWidth >= 1280) {
-    show.value = true
-  } else {
-    watch(
-      () => route.hash,
-      () => {
-        show.value = false
-      }
-    )
-
-    document.addEventListener('click', onClickOutside)
+const onKeydown = (event: KeyboardEvent) => {
+  if (event.key === 'Escape' && show.value && !isWideViewport()) {
+    closeNav()
   }
+}
+
+const onResize = () => {
+  show.value = isWideViewport()
+}
+
+watch(
+  () => route.hash,
+  () => {
+    if (!isWideViewport()) {
+      show.value = false
+    }
+  }
+)
+
+onMounted(() => {
+  document.addEventListener('click', onClickOutside)
+  document.addEventListener('keydown', onKeydown)
+  window.addEventListener('resize', onResize)
+})
+
+onBeforeUnmount(() => {
+  document.removeEventListener('click', onClickOutside)
+  document.removeEventListener('keydown', onKeydown)
+  window.removeEventListener('resize', onResize)
 })
 </script>
 
