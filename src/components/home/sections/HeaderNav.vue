@@ -1,123 +1,76 @@
 <template>
-  <div>
-    <nav class="flex text-base justify-end md:hidden relative left-4 z-[300]">
+  <div ref="navRoot">
+    <nav
+      class="flex text-base justify-end md:hidden relative left-4 z-[300]"
+      :aria-label="props.label"
+    >
       <div v-if="!showMenu" class="mt-[8px] mr-2">
         <router-link
           class="no-underline !border-0 text-inherit inline-block pb-1"
           :to="{ name: 'home' }"
+          aria-label="TrueReviewer home"
         >
-          <img class="!p-0 !m-0 w-8" src="/src/assets/img/logo.png" alt="logo"
-        /></router-link>
+          <img class="!p-0 !m-0 w-8" src="/src/assets/img/logo.png" alt="" />
+        </router-link>
       </div>
 
-      <img
+      <button
         v-if="!showMenu"
         ref="navButton"
-        class="w-8 !my-0"
-        src="/src/assets/icons/menu.svg"
-        alt="menu"
-      />
+        type="button"
+        class="w-8 !my-0 p-0 border-none bg-transparent cursor-pointer"
+        aria-label="Open navigation menu"
+        aria-controls="mobile-nav-menu"
+        :aria-expanded="showMenu"
+        @click="openMenu"
+      >
+        <img class="w-8 !my-0 pointer-events-none" src="/src/assets/icons/menu.svg" alt="" />
+      </button>
 
       <ul
         v-if="showMenu"
+        id="mobile-nav-menu"
         ref="navMenu"
         class="bg-gradient-to-tr space-y-4 from-[oklch(from_var(--secondary-bg-color)_l_c_h_/_25%)] to-[oklch(from_var(--primary-bg-color)_l_c_h_/_50%)] relative min-w-72 px-4 py-2 rounded list-none bg-white top-0 m-0"
       >
         <li v-if="!props.keepOpen" class="flex justify-end">
-          <img
-            @click="showMenu = false"
-            class="w-8 !my-0"
-            src="/src/assets/icons/cancel.svg"
-            alt="menu"
-          />
+          <button
+            type="button"
+            class="w-8 !my-0 p-0 border-none bg-transparent cursor-pointer"
+            aria-label="Close navigation menu"
+            @click="closeMenu"
+          >
+            <img class="w-8 !my-0 pointer-events-none" src="/src/assets/icons/cancel.svg" alt="" />
+          </button>
         </li>
 
-        <li v-if="props.keepOpen" class="group">
-          <router-link class="no-underline text-inherit inline-block pb-1" :to="{ name: 'home' }"
-            >Home</router-link
-          >
-          <hr
-            class="w-0 !my-0 transition-all ease-in-out duration-300 group-hover:w-full mx-auto h-px max-w-7xl border-none secondary-bg-color"
-            :style="`background: ${props.mobileHoverColor}`"
-          />
-        </li>
-        <li class="group">
+        <li
+          v-for="item in navItems"
+          :key="item.label"
+          :class="item.block ? 'group block' : 'group'"
+        >
           <router-link
+            v-if="item.routeName"
             class="no-underline text-inherit inline-block pb-1"
-            :to="{ name: 'documentation' }"
-            >Documentation</router-link
+            :class="{ 'main-text-color': item.highlight }"
+            :to="{ name: item.routeName }"
+            :aria-current="item.current"
+            >{{ item.label }}</router-link
           >
-          <hr
-            class="w-0 !my-0 transition-all ease-in-out duration-300 group-hover:w-full mx-auto h-px max-w-7xl border-none secondary-bg-color"
-            :style="`background: ${props.mobileHoverColor}`"
-          />
-        </li>
-        <li class="group">
-          <a class="no-underline text-inherit inline-block pb-1" href="/#faq">FAQ</a>
-          <hr
-            class="w-0 !my-0 transition-all ease-in-out duration-300 group-hover:w-full mx-auto h-px max-w-7xl border-none secondary-bg-color"
-            :style="`background: ${props.mobileHoverColor}`"
-          />
-        </li>
-        <li class="group block">
           <a
-            class="no-underline text-inherit inline-block pb-1 main-text-color"
-            href="/#sponserware"
-            >Claim | Sponserware</a
+            v-else
+            class="no-underline text-inherit inline-block pb-1"
+            :class="{ 'main-text-color': item.highlight }"
+            :href="item.href"
+            :target="item.external ? '_blank' : undefined"
+            :rel="item.external ? 'noopener' : undefined"
+            :aria-label="item.ariaLabel"
           >
-          <hr
-            class="w-0 !my-0 transition-all ease-in-out duration-300 group-hover:w-full mx-auto h-px max-w-7xl border-none secondary-bg-color"
-            :style="`background: ${props.mobileHoverColor}`"
-          />
-        </li>
-        <li class="group">
-          <a class="no-underline text-inherit inline-block pb-1" href="/#technologies"
-            >Technologies</a
-          >
-          <hr
-            class="w-0 !my-0 transition-all ease-in-out duration-300 group-hover:w-full mx-auto h-px max-w-7xl border-none secondary-bg-color"
-            :style="`background: ${props.mobileHoverColor}`"
-          />
-        </li>
-        <div class="group">
-          <a class="no-underline text-inherit inline-block pb-1" href="/#ai">
-            <img class="w-12 !my-0" src="/src/assets/img/ai.png" alt="AI" />
+            <img v-if="item.isImage" class="w-12 !my-0" src="/src/assets/img/ai.png" alt="" />
+            <template v-else>{{ item.label }}</template>
           </a>
           <hr
-            class="w-0 !my-0 transition-all ease-in-out duration-300 group-hover:w-full mx-auto h-px max-w-7xl border-none secondary-bg-color"
-            :style="`background: ${props.mobileHoverColor}`"
-          />
-        </div>
-        <li class="group">
-          <router-link
-            class="no-underline text-inherit inline-block pb-1"
-            :to="{ name: 'aboutDeveloper' }"
-            >@developer</router-link
-          >
-          <hr
-            class="w-0 !my-0 transition-all ease-in-out duration-300 group-hover:w-full mx-auto h-px max-w-7xl border-none secondary-bg-color"
-            :style="`background: ${props.mobileHoverColor}`"
-          />
-        </li>
-        <li class="group">
-          <router-link
-            class="no-underline text-inherit inline-block pb-1"
-            :to="{ name: 'contacts' }"
-            >Contacts</router-link
-          >
-          <hr
-            class="w-0 !my-0 transition-all ease-in-out duration-300 group-hover:w-full mx-auto h-px max-w-7xl border-none secondary-bg-color"
-            :style="`background: ${props.mobileHoverColor}`"
-          />
-        </li>
-        <li class="group">
-          <a
-            class="no-underline text-inherit inline-block pb-1"
-            href="https://reviewer-demo.vercel.app/products/nicce-mens-original-hood"
-            target="_blank"
-            >Demo</a
-          >
-          <hr
+            aria-hidden="true"
             class="w-0 !my-0 transition-all ease-in-out duration-300 group-hover:w-full mx-auto h-px max-w-7xl border-none secondary-bg-color"
             :style="`background: ${props.mobileHoverColor}`"
           />
@@ -127,105 +80,52 @@
 
     <nav
       class="hidden md:flex flex-wrap items-center justify-center text-base gap-x-4 z-[200] relative cursor-pointer"
+      :aria-label="props.label"
     >
-      <div class="group">
-        <router-link
-          class="no-underline !border-0 text-primary-color inline-block"
-          :to="{ name: 'home' }"
-        >
-          <img class="!p-0 !m-0 w-10" src="/src/assets/img/logo.png" alt="logo"
-        /></router-link>
-      </div>
+      <ul class="flex flex-wrap items-center justify-center gap-x-4 list-none m-0 p-0">
+        <li class="group">
+          <router-link
+            class="no-underline !border-0 text-primary-color inline-block"
+            :to="{ name: 'home' }"
+            aria-label="TrueReviewer home"
+            :aria-current="currentRouteName === 'home' ? 'page' : undefined"
+          >
+            <img class="!p-0 !m-0 w-10" src="/src/assets/img/logo.png" alt="" />
+          </router-link>
+        </li>
 
-      <div class="group">
-        <router-link class="no-underline text-inherit inline-block pb-1" :to="{ name: 'home' }"
-          >Home</router-link
+        <li
+          v-for="item in navItems"
+          :key="item.label"
+          :class="item.block ? 'group block' : 'group'"
         >
-        <hr
-          class="w-0 !my-0 transition-all ease-in-out duration-300 group-hover:w-full mx-auto h-px max-w-7xl border-none"
-          :style="`background: ${props.hoverColor}`"
-        />
-      </div>
-      <div class="group">
-        <router-link
-          class="no-underline text-inherit inline-block pb-1"
-          :to="{ name: 'documentation' }"
-          >Documentation</router-link
-        >
-        <hr
-          class="w-0 !my-0 transition-all ease-in-out duration-300 group-hover:w-full mx-auto h-px max-w-7xl border-none"
-          :style="`background: ${props.hoverColor}`"
-        />
-      </div>
-
-      <div class="group">
-        <a class="no-underline text-inherit inline-block pb-1" href="/#faq">FAQ</a>
-        <hr
-          class="w-0 !my-0 transition-all ease-in-out duration-300 group-hover:w-full mx-auto h-px max-w-7xl border-none"
-          :style="`background: ${props.hoverColor}`"
-        />
-      </div>
-
-      <div class="group block">
-        <a class="no-underline text-inherit inline-block pb-1 main-text-color" href="/#sponserware"
-          >Claim | Sponserware</a
-        >
-        <hr
-          class="w-0 !my-0 transition-all ease-in-out duration-300 group-hover:w-full mx-auto h-px max-w-7xl border-none"
-          :style="`background: ${props.hoverColor}`"
-        />
-      </div>
-      <div class="group">
-        <a class="no-underline text-inherit inline-block pb-1" href="/#technologies"
-          >Technologies</a
-        >
-        <hr
-          class="w-0 !my-0 transition-all ease-in-out duration-300 group-hover:w-full mx-auto h-px max-w-7xl border-none"
-          :style="`background: ${props.hoverColor}`"
-        />
-      </div>
-
-      <div class="group">
-        <a class="no-underline text-inherit inline-block pb-1" href="/#ai">
-          <img class="w-12 !my-0" src="/src/assets/img/ai.png" alt="AI" />
-        </a>
-        <hr
-          class="w-0 !my-0 transition-all ease-in-out duration-300 group-hover:w-full mx-auto h-px max-w-7xl border-none"
-          :style="`background: ${props.hoverColor}`"
-        />
-      </div>
-      <div class="group">
-        <router-link
-          class="no-underline text-inherit inline-block pb-1"
-          :to="{ name: 'aboutDeveloper' }"
-          >@developer</router-link
-        >
-        <hr
-          class="w-0 !my-0 transition-all ease-in-out duration-300 group-hover:w-full mx-auto h-px max-w-7xl border-none"
-          :style="`background: ${props.hoverColor}`"
-        />
-      </div>
-      <div class="group">
-        <router-link class="no-underline text-inherit inline-block pb-1" :to="{ name: 'contacts' }"
-          >Contacts</router-link
-        >
-        <hr
-          class="w-0 !my-0 transition-all ease-in-out duration-300 group-hover:w-full mx-auto h-px max-w-7xl border-none"
-          :style="`background: ${props.hoverColor}`"
-        />
-      </div>
-      <div class="group">
-        <a
-          class="no-underline text-inherit inline-block pb-1"
-          href="https://reviewer-demo.vercel.app/products/nicce-mens-original-hood"
-          target="_blank"
-          >Demo</a
-        >
-        <hr
-          class="w-0 !my-0 transition-all ease-in-out duration-300 group-hover:w-full mx-auto h-px max-w-7xl border-none"
-          :style="`background: ${props.hoverColor}`"
-        />
-      </div>
+          <router-link
+            v-if="item.routeName"
+            class="no-underline text-inherit inline-block pb-1"
+            :class="{ 'main-text-color': item.highlight }"
+            :to="{ name: item.routeName }"
+            :aria-current="item.current"
+            >{{ item.label }}</router-link
+          >
+          <a
+            v-else
+            class="no-underline text-inherit inline-block pb-1"
+            :class="{ 'main-text-color': item.highlight }"
+            :href="item.href"
+            :target="item.external ? '_blank' : undefined"
+            :rel="item.external ? 'noopener' : undefined"
+            :aria-label="item.ariaLabel"
+          >
+            <img v-if="item.isImage" class="w-12 !my-0" src="/src/assets/img/ai.png" alt="" />
+            <template v-else>{{ item.label }}</template>
+          </a>
+          <hr
+            aria-hidden="true"
+            class="w-0 !my-0 transition-all ease-in-out duration-300 group-hover:w-full mx-auto h-px max-w-7xl border-none"
+            :style="`background: ${props.hoverColor}`"
+          />
+        </li>
+      </ul>
     </nav>
   </div>
 </template>
@@ -234,24 +134,85 @@
 const props = defineProps({
   keepOpen: { type: Boolean, required: false, default: false },
   hoverColor: { type: String, default: 'var(--secondary-bg-color)' },
-  mobileHoverColor: { type: String, default: 'rgb(239 68 68)' }
+  mobileHoverColor: { type: String, default: 'rgb(239 68 68)' },
+  label: { type: String, default: 'Main navigation' }
 })
 
-import { onBeforeMount, onBeforeUnmount, ref } from 'vue'
+import { computed, nextTick, onBeforeMount, onBeforeUnmount, ref } from 'vue'
+import { useRoute } from 'vue-router'
 
-const navButton = ref<Element>()
+type NavItem = {
+  label: string
+  routeName?: string
+  href?: string
+  isImage?: boolean
+  external?: boolean
+  highlight?: boolean
+  block?: boolean
+  ariaLabel?: string
+  onlyWhenKeptOpen?: boolean
+}
 
-const navMenu = ref<Element>()
+const route = useRoute()
+const currentRouteName = computed(() => route.name as string)
+
+const navRoot = ref<HTMLElement>()
+const navButton = ref<HTMLButtonElement>()
+const navMenu = ref<HTMLElement>()
 
 const showMenu = ref(false)
 
+const links: NavItem[] = [
+  { label: 'Home', routeName: 'home', onlyWhenKeptOpen: true },
+  { label: 'Documentation', routeName: 'documentation' },
+  { label: 'FAQ', href: '/#faq' },
+  { label: 'Claim | Sponserware', href: '/#sponserware', highlight: true, block: true },
+  { label: 'Technologies', href: '/#technologies' },
+  { label: 'AI', href: '/#ai', isImage: true, ariaLabel: 'AI features' },
+  { label: '@developer', routeName: 'aboutDeveloper' },
+  { label: 'Contacts', routeName: 'contacts' },
+  {
+    label: 'Demo',
+    href: 'https://reviewer-demo.vercel.app/products/nicce-mens-original-hood',
+    external: true,
+    ariaLabel: 'Demo (opens in new tab)'
+  }
+]
+
+const navItems = computed(() =>
+  links
+    .filter((item) => props.keepOpen || !item.onlyWhenKeptOpen)
+    .map((item) => ({
+      ...item,
+      current: item.routeName && item.routeName === route.name ? ('page' as const) : undefined
+    }))
+)
+
+function openMenu() {
+  showMenu.value = true
+  nextTick(() => navMenu.value?.querySelector<HTMLElement>('a, button')?.focus())
+}
+
+function closeMenu() {
+  showMenu.value = false
+  nextTick(() => navButton.value?.focus())
+}
+
 const onClickOutside = (event: Event) => {
-  if (event.target === (navButton.value as Node)) {
-    showMenu.value = true
+  if (props.keepOpen || !showMenu.value) {
     return
   }
 
-  showMenu.value = false
+  if (!navRoot.value?.contains(event.target as Node)) {
+    showMenu.value = false
+  }
+}
+
+const onKeydown = (event: KeyboardEvent) => {
+  if (event.key === 'Escape' && showMenu.value && !props.keepOpen) {
+    showMenu.value = false
+    nextTick(() => navButton.value?.focus())
+  }
 }
 
 onBeforeMount(() => {
@@ -259,14 +220,18 @@ onBeforeMount(() => {
     showMenu.value = true
     return
   }
+
   document.addEventListener('click', onClickOutside)
+  document.addEventListener('keydown', onKeydown)
 })
 
 onBeforeUnmount(() => {
   if (props.keepOpen) {
     return
   }
+
   document.removeEventListener('click', onClickOutside)
+  document.removeEventListener('keydown', onKeydown)
 })
 </script>
 
@@ -317,5 +282,12 @@ onBeforeUnmount(() => {
   position: relative;
   background: #ffffff;
   padding: 0 4px 0 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block:before,
+  .block:after {
+    animation: none;
+  }
 }
 </style>

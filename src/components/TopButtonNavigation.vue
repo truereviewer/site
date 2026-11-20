@@ -1,26 +1,23 @@
 <template>
   <div>
-    <v-icon
+    <button
+      v-show="showTopNav"
+      type="button"
+      class="w-8 border dark:text-[var(--dark-text-color)] rounded-full h-[2rem] opacity-100 z-[500] fixed bottom-4 right-4 transition-all cursor-pointer bg-transparent p-0"
+      aria-label="Scroll to top of page"
       @click="scrollToTop"
-      icon="$arrowUp"
-      :src="ScrollToTopImg"
-      alt="scroll to top"
-      :class="[
-        'w-0 border dark:text-[var(--dark-text-color)] rounded-full opacity-0 h-[2rem] z-[500] fixed bottom-4 right-4 transition-all cursor-pointer',
-        { 'opacity-100 w-8': showTopNav }
-      ]"
-    />
-    <v-icon
-      class=""
+    >
+      <v-icon icon="$arrowUp" :src="ScrollToTopImg" aria-hidden="true" />
+    </button>
+    <button
+      v-show="showBottomNav"
+      type="button"
+      class="w-8 border rounded-full dark:text-[var(--dark-text-color)] h-[2rem] opacity-100 z-[500] fixed top-4 right-4 transition-all cursor-pointer bg-transparent p-0"
+      aria-label="Scroll to bottom of page"
       @click="scrollToBottom"
-      icon="$arrowDown"
-      :src="ScrollToTopImg"
-      alt="scroll to bottom"
-      :class="[
-        'w-0 border rounded-full dark:text-[var(--dark-text-color)] h-[2rem] opacity-0 z-[500] fixed top-4 right-4 transition-all cursor-pointer',
-        { 'opacity-100 w-8': showBottomNav }
-      ]"
-    />
+    >
+      <v-icon icon="$arrowDown" :src="ScrollToTopImg" aria-hidden="true" />
+    </button>
   </div>
 </template>
 
@@ -32,7 +29,6 @@ const showTopNav = ref(false)
 const showBottomNav = ref(false)
 
 const handleScrollBottom = () => {
-  console.log('inside top')
   if (window.scrollY > 5000) {
     showTopNav.value = true
     showBottomNav.value = false
@@ -55,11 +51,14 @@ onUnmounted(() => {
   window.removeEventListener('scroll', handleScrollBottom)
 })
 
+const scrollBehavior = () =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+
 const scrollToTop = () => {
-  window.scrollTo({ top: 0, behavior: 'smooth' })
+  window.scrollTo({ top: 0, behavior: scrollBehavior() })
 }
 
 const scrollToBottom = () => {
-  window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })
+  window.scrollTo({ top: document.body.scrollHeight, behavior: scrollBehavior() })
 }
 </script>
