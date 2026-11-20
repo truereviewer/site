@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import ButtonComponent from '@/components/ButtonComponent.vue'
 import SectionComponent from '@/components/SectionComponent.vue'
 
 import { Contact } from '@/enums/Contact'
@@ -24,16 +23,23 @@ function onDialogLeave() {
         <div class="flex items-center justify-center w-full mb-12">
           <h2 class="relative inline !m-0 !mr-8">
             <span>Sponsorware</span>
-            <v-icon
-              @cick="showInfoDialog"
+            <button
               ref="dialogActivator"
-              class="absolute hover:cursor-pointer -top-1 -right-4 dark:text-[var(--dark-text-color)]"
-              icon="$information"
-              size="1.4rem"
-              color="black"
-            />
+              type="button"
+              class="absolute -top-1 -right-4 p-0 m-0 border-none bg-transparent"
+              aria-label="What is sponsorware?"
+              @click="showInfoDialog"
+            >
+              <v-icon
+                class="hover:cursor-pointer dark:text-[var(--dark-text-color)]"
+                icon="$information"
+                size="1.4rem"
+                color="black"
+                aria-hidden="true"
+              />
+            </button>
           </h2>
-          <img class="w-8 !m-0" src="/src/assets/img/give-love.png" alt="sponserware" />
+          <img class="w-8 !m-0" src="/src/assets/img/give-love.png" alt="" />
         </div>
 
         <div class="flex flex-wrap items-center lg:flex-row justify-center gap-8 w-full">
@@ -61,9 +67,9 @@ function onDialogLeave() {
                 </span>
 
                 <div class="flex ml-8 flex-col text-base">
-                  <span>&#9900; TrueReviewer SDK</span>
-                  <span>&#9900; TrueReviewer vue-front</span>
-                  <span>&#9900; TrueReviewer Reviewer</span>
+                  <span><span aria-hidden="true">&#9900;</span> TrueReviewer SDK</span>
+                  <span><span aria-hidden="true">&#9900;</span> TrueReviewer vue-front</span>
+                  <span><span aria-hidden="true">&#9900;</span> TrueReviewer Reviewer</span>
                 </div>
               </li>
               <li class="flex items-center !pl-0">
@@ -208,39 +214,35 @@ function onDialogLeave() {
               class="flex flex-col md:flex-row justify-between gap-4 items-center text-start overflow-hidden my-8"
             >
               <a
-                class="no-underline w-full"
+                class="no-underline w-full cursor-pointer rounded bg-gradient-to-r from-green-400/60 to-green-400/40 py-2 px-4 text-sm text-white transition-all shadow-md hover:shadow-lg focus:bg-green-700 focus:shadow-none active:bg-green-700 hover:bg-green-700 active:shadow-none flex flex-col overflow-hidden justify-between items-center gap-x-4 lg:gap-x-8 !py-[0.6rem] !text-lg !from-[oklch(from_var(--primary-bg-color)_l_c_h_/_100%)] !to-[oklch(from_var(--primary-bg-color)_l_c_h_/_100%)] hover:!to-[var(--hover-bg-color)]"
                 href="https://github.com/sponsors/Lakshan-Madushanka/sponsorships?sponsor=Lakshan-Madushanka&frequency=one-time&amount=100"
                 target="_blank"
+                rel="noopener"
+                aria-label="Forever $100 (80% off), one-time sponsorship for lifetime access, discounted from $499 (opens in new tab)"
               >
-                <ButtonComponent
-                  class="flex flex-col w-full overflow-hidden justify-between items-center gap-x-4 lg:gap-x-8 !py-[0.6rem] !text-lg !from-[oklch(from_var(--primary-bg-color)_l_c_h_/_100%)] !to-[oklch(from_var(--primary-bg-color)_l_c_h_/_100%)] hover:!to-[var(--hover-bg-color)]"
-                >
-                  <span class="space-x-4">
-                    <span>Forever</span>
-                    <span class="font-bold text-xl"
-                      >$100 <span class="line-through text-base"> $499</span></span
-                    >
-                  </span>
-                  <span> (80% off) </span>
-                </ButtonComponent>
+                <span class="space-x-4">
+                  <span>Forever</span>
+                  <span class="font-bold text-xl"
+                    >$100 <span class="line-through text-base"> $499</span></span
+                  >
+                </span>
+                <span> (80% off) </span>
               </a>
 
               <a
-                class="no-underline w-full"
+                class="no-underline w-full cursor-pointer rounded bg-gradient-to-r from-green-400/60 to-green-400/40 py-2 px-4 text-sm text-white transition-all shadow-md hover:shadow-lg focus:bg-green-700 focus:shadow-none active:bg-green-700 hover:bg-green-700 active:shadow-none flex justify-between items-center border primary-border-color flex-col w-full gap-x-4 lg:gap-x-8 !py-[0.6rem] !text-lg !from-[oklch(from_var(--primary-bg-color)_l_c_h_/_100%)] !to-[oklch(from_var(--primary-bg-color)_l_c_h_/_100%)] hover:!to-[var(--hover-bg-color)]"
                 href="https://github.com/sponsors/Lakshan-Madushanka/sponsorships?sponsor=Lakshan-Madushanka&frequency=recurring&amount=10"
                 target="_blank"
+                rel="noopener"
+                aria-label="Monthly $10 (35% off), recurring sponsorship discounted from $15 per month (opens in new tab)"
               >
-                <ButtonComponent
-                  class="flex justify-between items-center border primary-border-color flex-col w-full gap-x-4 lg:gap-x-8 !py-[0.6rem] !text-lg !from-[oklch(from_var(--primary-bg-color)_l_c_h_/_100%)] !to-[oklch(from_var(--primary-bg-color)_l_c_h_/_100%)] hover:!to-[var(--hover-bg-color)]"
-                >
-                  <span class="space-x-4">
-                    <span>Monthly</span>
-                    <span class="font-bold text-xl"
-                      >$10 <span class="line-through text-base"> $15</span></span
-                    >
-                  </span>
-                  <span> (35% off) </span>
-                </ButtonComponent>
+                <span class="space-x-4">
+                  <span>Monthly</span>
+                  <span class="font-bold text-xl"
+                    >$10 <span class="line-through text-base"> $15</span></span
+                  >
+                </span>
+                <span> (35% off) </span>
               </a>
             </div>
 
@@ -262,6 +264,7 @@ function onDialogLeave() {
         @afterLeave="onDialogLeave"
         v-model="shouldShowInfoDialog"
         :activator="dialogActivator"
+        aria-label="About sponsorware"
         class="max-w-4xl"
       >
         <template v-slot:default="{ isActive }">
@@ -269,7 +272,7 @@ function onDialogLeave() {
             <template #title>
               <h2 class="!text-3xl font-bold flex gap-4">
                 <span>Sponserware</span>
-                <img class="w-8 !m-0" src="/src/assets/img/give-love.png" alt="sponserware" />
+                <img class="w-8 !m-0" src="/src/assets/img/give-love.png" alt="" />
               </h2>
             </template>
 
@@ -280,6 +283,7 @@ function onDialogLeave() {
                   class="no-underline secondary-text-color inline-block pb-1"
                   href="https://github.com/sponsorware/docs"
                   target="_blank"
+                  rel="noopener"
                   >sponserware</a
                 >, meaning only those who sponsor to the GitHub account gain access to this
                 repository.
@@ -321,7 +325,10 @@ function onDialogLeave() {
                   call this a <span class="text-[var(--main-text-color)]">sponserware</span>.
                 </p>
 
-                <p>Need a guarentee? refer <a href="/@developer">here</a></p>
+                <p>
+                  Need a guarentee? refer
+                  <a href="/@developer" aria-label="read about the developer">here</a>
+                </p>
               </div>
             </div>
 

@@ -6,15 +6,16 @@
         <div
           ref="info"
           v-for="(img, name, index) in components"
-          @click="showInfoDialog(img.component, index)"
           :key="name"
           class="text-center relative h-[25rem] border shadow rounded dark:border-[var(--dark-border-primary)]"
         >
-          <v-icon class="absolute bottom-0 right-0" icon="$information" size="1.6rem" />
           <div
             class="relative flex flex-col items-center justify-start w-full h-full overflow-hidden"
           >
-            <h3 class="!px-4 !mt-4 flex justify-center items-center uppercase">
+            <h3
+              :id="`component-card-title-${index}`"
+              class="!px-4 !mt-4 flex justify-center items-center uppercase"
+            >
               {{ img.title }}
             </h3>
             <div>
@@ -26,17 +27,33 @@
               />
             </div>
           </div>
+
+          <button
+            type="button"
+            :aria-labelledby="`component-card-title-${index}`"
+            class="absolute inset-0 z-10 m-0 p-0 border-none bg-transparent cursor-pointer"
+            @click="showInfoDialog(img.component, img.title, index)"
+          ></button>
+
+          <v-icon
+            class="absolute bottom-0 right-0"
+            icon="$information"
+            size="1.6rem"
+            aria-hidden="true"
+          />
         </div>
       </div>
 
-      <v-dialog @afterLeave="onDialogLeave" v-model="showDialog" :activator="dialogActivator">
+      <v-dialog
+        v-model="showDialog"
+        :activator="dialogActivator"
+        :aria-label="activeTitle ? `${activeTitle} details` : undefined"
+        @afterLeave="onDialogLeave"
+      >
         <template v-slot:default="{ isActive }">
-          <v-card title="Dialog">
+          <v-card :title="activeTitle">
             <component class="prose lg:prose-lg max-w-none" :is="activeInfoComponent" />
 
-            <template #title>
-              <!--              <h2 class="!text-2xl">Widget</h2>-->
-            </template>
             <v-card-actions>
               <v-spacer></v-spacer>
 
@@ -167,22 +184,25 @@ const components: Record<string, ImgComponent> = {
   }
 }
 
-const infoRefs = useTemplateRef('info')
+const infoRefs = useTemplateRef<HTMLDivElement[]>('info')
 
 const dialogActivator = ref()
 const showDialog = ref(false)
 
 const activeInfoComponent = shallowRef()
+const activeTitle = ref('')
 
-function showInfoDialog(component: Component, index: number) {
+function showInfoDialog(component: Component, title: string, index: number) {
   dialogActivator.value = infoRefs.value![index]
   activeInfoComponent.value = component
+  activeTitle.value = title
   showDialog.value = true
 }
 
 function onDialogLeave() {
   dialogActivator.value = undefined
   activeInfoComponent.value = undefined
+  activeTitle.value = ''
   showDialog.value = false
 }
 </script>

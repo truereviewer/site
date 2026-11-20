@@ -15,7 +15,16 @@
 
       <AccordianComponent>
         <template #header><span class="font-normal">Is there demo available ?</span></template>
-        <template #content>Yes. A playground has been setup for you here. </template>
+        <template #content
+          >Yes. A playground has been setup for you
+          <a
+            class="no-underline text-orange-400 inline-block pb-1"
+            href="https://reviewer-demo.vercel.app/products/nicce-mens-original-hood"
+            target="_blank"
+            rel="noopener"
+            >here</a
+          >.
+        </template>
       </AccordianComponent>
 
       <AccordianComponent>
