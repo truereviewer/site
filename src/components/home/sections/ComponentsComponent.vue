@@ -49,7 +49,7 @@
         :aria-label="activeTitle ? `${activeTitle} details` : undefined"
       >
         <template v-slot:default="{ isActive }">
-          <v-card :title="activeTitle">
+          <v-card title="">
             <component class="prose lg:prose-lg max-w-none" :is="activeInfoComponent" />
 
             <v-card-actions>
