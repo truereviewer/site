@@ -4,15 +4,10 @@ import SectionComponent from '@/components/SectionComponent.vue'
 import { Contact } from '@/enums/Contact'
 import { ref } from 'vue'
 
-const dialogActivator = ref()
 const shouldShowInfoDialog = ref(false)
 
 function showInfoDialog() {
   shouldShowInfoDialog.value = true
-}
-
-function onDialogLeave() {
-  shouldShowInfoDialog.value = false
 }
 </script>
 
@@ -260,13 +255,7 @@ function onDialogLeave() {
         </div>
       </div>
 
-      <v-dialog
-        @afterLeave="onDialogLeave"
-        v-model="shouldShowInfoDialog"
-        :activator="dialogActivator"
-        aria-label="About sponsorware"
-        class="max-w-4xl"
-      >
+      <v-dialog v-model="shouldShowInfoDialog" aria-label="About sponsorware" class="max-w-4xl">
         <template v-slot:default="{ isActive }">
           <v-card title="Dialog">
             <template #title>
