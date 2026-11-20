@@ -12,7 +12,7 @@
       >
         <div class="prose lg:prose-lg dark:prose-invert !max-w-max">
           <h1
-            class="!text-[var(--dark-bg-color)] dark:!text-[var(--dark-text-color)] !text-4xl !mb-0"
+            class="!text-[var(--white-text-color)] dark:!text-[var(--dark-text-color)] !text-4xl !mb-0"
           >
             Hi 👋 I'am Lakshan Madhushanka (LakM)
           </h1>
