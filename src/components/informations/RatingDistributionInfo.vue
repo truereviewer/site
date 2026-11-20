@@ -6,7 +6,13 @@
     <template #header>{{ rcs.title() }}</template>
     <template #content>
       <p>{{ rcs.description() }}</p>
-      <a class="cursor-pointer" :href="RatingDistributionImg" target="_blank">
+      <a
+        class="cursor-pointer"
+        :href="RatingDistributionImg"
+        target="_blank"
+        rel="noopener"
+        aria-label="Open full-size image of the rating distribution component"
+      >
         <picture class="border rounded p-4">
           <source media="(min-width:1024px)" :srcset="RatingDistributionImg" />
           <source media="(min-width:768px)" :srcset="RatingDistributionImg" />

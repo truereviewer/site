@@ -1,15 +1,21 @@
 <template>
-  <SectionComponent class="flex flex-col items-start justify-center" id="component__widget">
+  <SectionComponent class="flex flex-col items-start justify-center" id="component__modal">
     <template #header>{{ rcs.title() }}</template>
     <template #content>
       <p>
         {{ rcs.description() }}
       </p>
-      <a class="cursor-pointer" :href="FullModalImg" target="_blank">
+      <a
+        class="cursor-pointer"
+        :href="FullModalImg"
+        target="_blank"
+        rel="noopener"
+        aria-label="Open full-size image of the review modal"
+      >
         <picture class="border rounded p-4 inline-block">
           <source media="(min-width:1024px)" :srcset="FullModalImg" />
           <source media="(min-width:768px)" :srcset="SmallModalImg" />
-          <img :src="SmallModalImg" alt="Filters" />
+          <img :src="SmallModalImg" alt="Review modal dialog with the review submission form" />
         </picture>
       </a>
     </template>

@@ -5,7 +5,13 @@
       <p>
         {{ rcs.description() }}
       </p>
-      <a class="cursor-pointer" :href="FullWidgetImg" target="_blank">
+      <a
+        class="cursor-pointer"
+        :href="FullWidgetImg"
+        target="_blank"
+        rel="noopener"
+        aria-label="Open full-size image of the review widget"
+      >
         <picture class="border rounded p-4 inline-block">
           <source media="(min-width:1024px)" :srcset="FullWidgetImg" />
           <source media="(min-width:768px)" :srcset="FullWidgetImg" />

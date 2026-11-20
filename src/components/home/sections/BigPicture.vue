@@ -2,9 +2,14 @@
   <SectionComponent>
     <template #header>{{ rcs.title() }}</template>
     <template #content>
-      <div class="flex flex-flex gap-y-4 not-prose mb-8">
+      <div class="flex gap-y-4 not-prose mb-8">
         <div class="shadow border dark:border-[var(--dark-border-primary)]">
-          <a :href="WidgetImg" target="_blank">
+          <a
+            :href="WidgetImg"
+            target="_blank"
+            rel="noopener"
+            aria-label="Open full-size image of the review widget"
+          >
             <img :src="WidgetImg" alt="TrueReviewer review widget" />
           </a>
         </div>
@@ -14,11 +19,17 @@
           <div
             class="lg:h-[30rem] rounded shadow border dark:border-[var(--dark-border-primary)] pt-2"
           >
-            <a :href="RatingDistributionImg" target="_blank">
+            <a
+              :href="RatingDistributionImg"
+              target="_blank"
+              rel="noopener"
+              aria-label="Open full-size image of the rating distribution"
+            >
               <picture>
-                <source media="(min-width:1024px)" :srcset="RatingDistributionImg" />
-                <source media="(min-width:768px)" :srcset="RatingDistributionImg" />
-                <img :src="RatingDistributionImg" alt="Rating distribution" />
+                <img
+                  :src="RatingDistributionImg"
+                  alt="Ratings summary with average score and star distribution bars"
+                />
               </picture>
             </a>
           </div>
@@ -28,11 +39,17 @@
           <div
             class="lg:h-[30rem] rounded shadow border dark:border-[var(--dark-border-primary)] pt-2"
           >
-            <a :href="SubRatingDistributionImg" target="_blank">
+            <a
+              :href="SubRatingDistributionImg"
+              target="_blank"
+              rel="noopener"
+              aria-label="Open full-size image of the sub rating distribution"
+            >
               <picture>
-                <source media="(min-width:1024px)" :srcset="SubRatingDistributionImg" />
-                <source media="(min-width:768px)" :srcset="SubRatingDistributionImg" />
-                <img :src="SubRatingDistributionImg" alt="Sub rating distribution" />
+                <img
+                  :src="SubRatingDistributionImg"
+                  alt="Reviewer recommendation percentage with key considerations sub ratings"
+                />
               </picture>
             </a>
           </div>
@@ -42,7 +59,12 @@
           <div
             class="lg:h-[30rem] rounded shadow border dark:border-[var(--dark-border-primary)] pt-2"
           >
-            <a :href="MediaGalleryImgLg" target="_blank">
+            <a
+              :href="MediaGalleryImgLg"
+              target="_blank"
+              rel="noopener"
+              aria-label="Open full-size image of the media gallery"
+            >
               <picture>
                 <source media="(min-width:1024px)" :srcset="MediaGalleryImgLg" />
                 <source media="(min-width:768px)" :srcset="MediaGalleryImgMd" />
@@ -54,37 +76,57 @@
       </div>
       <div class="mt-8 w-full shadow border dark:border-[var(--dark-border-primary)]">
         <div class="border dark:border-[var(--dark-border-primary)] w-full rounded p-4">
-          <a :href="ReviewListLg41" target="_blank">
+          <a
+            :href="ReviewListLg41"
+            target="_blank"
+            rel="noopener"
+            aria-label="Open full-size image of the review filters"
+          >
             <picture class="!mb-0">
               <source media="(min-width:1024px)" :srcset="ReviewListLg41" />
               <source media="(min-width:768px)" :srcset="ReviewListMd41" />
               <img
                 class="object-fill min-[1366px]:object-none"
                 :src="ReviewListSm41"
-                alt="Review list"
+                alt="Review list filters with rating, recommendation and sub-rating options"
               />
             </picture>
           </a>
 
-          <a :href="ReviewListLg42" target="_blank">
+          <a
+            :href="ReviewListLg42"
+            target="_blank"
+            rel="noopener"
+            aria-label="Open full-size image of the review entries"
+          >
             <img
               class="hidden lg:inline object-fill min-[1366px]:object-none !mt-0"
               :src="ReviewListLg42"
-              alt="Review list"
+              alt="Individual reviews with star ratings, sub ratings, reactions and report link"
             />
           </a>
-          <a :href="ReviewListMd42" target="_blank">
+          <a
+            :href="ReviewListMd42"
+            target="_blank"
+            rel="noopener"
+            aria-label="Open full-size image of the review entries"
+          >
             <img
               class="hidden md:inline lg:hidden !mt-0"
               :src="ReviewListMd42"
-              alt="Review list"
+              alt="Individual reviews with star ratings, sub ratings, reactions and report link"
             />
           </a>
-          <a :href="ReviewListSm42" target="_blank">
+          <a
+            :href="ReviewListSm42"
+            target="_blank"
+            rel="noopener"
+            aria-label="Open full-size image of the review entries"
+          >
             <img
               class="inline md:hidden !mt-0"
               :src="ReviewListSm42"
-              alt="Review list"
+              alt="Individual reviews with star ratings, sub ratings, reactions and report link"
             />
           </a>
         </div>

@@ -4,7 +4,13 @@
     <template #content>
       <div v-html="rcs.description()" class="!mt-0"></div>
 
-      <a class="cursor-pointer" :href="SubRatingDistributionImg" target="_blank">
+      <a
+        class="cursor-pointer"
+        :href="SubRatingDistributionImg"
+        target="_blank"
+        rel="noopener"
+        aria-label="Open full-size image of the sub rating distribution component"
+      >
         <picture class="border rounded p-4">
           <source media="(min-width:1024px)" :srcset="SubRatingDistributionImg" />
           <source media="(min-width:768px)" :srcset="SubRatingDistributionImg" />

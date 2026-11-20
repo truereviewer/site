@@ -10,7 +10,11 @@
             <h3 class="!m-4">Builds Trust and Credibility</h3>
 
             <div class="w-full flex justify-center items-center">
-              <img class="w-24 !my-0" src="/src/assets/svg/trust.svg" alt="Built-in trust" />
+              <img
+                class="w-24 !my-0"
+                src="/src/assets/svg/trust.svg"
+                alt="Handshake illustration"
+              />
             </div>
 
             <ul class="text-gray-900 dark:text-[var(--dark-text-color)] list-inside z-100 relative">
@@ -32,7 +36,11 @@
             <h3 class="!m-4">Boosts Customer Engagement</h3>
 
             <div class="w-full flex justify-center items-center">
-              <img class="w-24 !my-0" src="/src/assets/svg/customers.svg" alt="Real customer reviews" />
+              <img
+                class="w-24 !my-0"
+                src="/src/assets/svg/customers.svg"
+                alt="Illustration of two people"
+              />
             </div>
 
             <ul class="text-gray-900 dark:text-[var(--dark-text-color)] list-inside z-100 relative">
@@ -54,7 +62,11 @@
             <h3 class="!m-4">Improves Online Visibility</h3>
 
             <div class="w-full flex justify-center items-center">
-              <img class="w-24 !my-0" src="/src/assets/svg/visibility.svg" alt="Increased visibility" />
+              <img
+                class="w-24 !my-0"
+                src="/src/assets/svg/visibility.svg"
+                alt="Eye over a document illustration"
+              />
             </div>
 
             <ul class="text-gray-900 dark:text-[var(--dark-text-color)] list-inside z-100 relative">
@@ -76,7 +88,11 @@
             <h3 class="!m-4">Provides Valuable Feedback</h3>
 
             <div class="w-full flex justify-center items-center">
-              <img class="w-24 !my-0" src="/src/assets/svg/feedback.svg" alt="Honest user feedback" />
+              <img
+                class="w-24 !my-0"
+                src="/src/assets/svg/feedback.svg"
+                alt="Speech bubbles illustration"
+              />
             </div>
 
             <ul class="text-gray-900 dark:text-[var(--dark-text-color)] list-inside z-100 relative">
@@ -95,10 +111,14 @@
           class="text-center pb-4 border dark:bg-none dark:bg-[var(--dark-bg-ternary-color)] dark:border-[var(--dark-border-primary)] rounded bg-gradient-to-br from-[oklch(from_var(--secondary-bg-color)_l_c_h_/_10%)] to-[oklch(from_var(--primary-bg-color)_l_c_h_/_70%)]"
         >
           <div class="relative w-full h-full overflow-hidden">
-            <h3 class="!m-4">Drives Sales Drives Sales</h3>
+            <h3 class="!m-4">Drives Sales</h3>
 
             <div class="w-full flex justify-center items-center">
-              <img class="w-24 !my-0" src="/src/assets/svg/sales-up.svg" alt="Boosted sales" />
+              <img
+                class="w-24 !my-0"
+                src="/src/assets/svg/sales-up.svg"
+                alt="Rising bar chart illustration"
+              />
             </div>
 
             <ul class="text-gray-900 dark:text-[var(--dark-text-color)] list-inside z-100 relative">
@@ -120,7 +140,11 @@
             <h3 class="!m-4">Encourages Repeat Business</h3>
 
             <div class="w-full flex justify-center items-center">
-              <img class="w-24 !my-0" src="/src/assets/svg/repeat.svg" alt="Customer retention" />
+              <img
+                class="w-24 !my-0"
+                src="/src/assets/svg/repeat.svg"
+                alt="Circular arrows illustration"
+              />
             </div>
 
             <ul class="text-gray-900 dark:text-[var(--dark-text-color)] list-inside z-100 relative">
@@ -142,7 +166,11 @@
             <h3 class="!m-4">Differentiates Your Business</h3>
 
             <div class="w-full flex justify-center items-center">
-              <img class="w-24 !my-0" src="/src/assets/svg/unique.svg" alt="Unique reviews" />
+              <img
+                class="w-24 !my-0"
+                src="/src/assets/svg/unique.svg"
+                alt="Quotation marks illustration"
+              />
             </div>
 
             <ul class="text-gray-900 dark:text-[var(--dark-text-color)] list-inside z-100 relative">

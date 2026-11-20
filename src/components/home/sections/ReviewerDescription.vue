@@ -27,18 +27,25 @@
         >
       </blockquote>
 
-      <div class="flex items-center justify-center w-full">
+      <div
+        class="flex items-center justify-center w-full"
+        @mouseenter="autoCycle = false"
+        @mouseleave="autoCycle = true"
+        @focusin="autoCycle = false"
+        @focusout="autoCycle = true"
+      >
         <v-carousel
           class="lg:w-[75%] border rounded-xl p-4 bg-gray-100"
-          :cycle="true"
+          aria-label="Media gallery"
+          :cycle="autoCycle && !reduceMotion"
           :interval="3000"
         >
           <v-carousel-item
             class="w-full"
-            v-for="slide in images"
+            v-for="(slide, index) in images"
             :key="slide"
             :src="slide"
-            alt="media gallery"
+            :alt="`Media gallery example ${index + 1} of ${images.length}`"
             cover
           ></v-carousel-item>
         </v-carousel>
@@ -48,6 +55,7 @@
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue'
 import SectionComponent from '@/components/SectionComponent.vue'
 import img1 from '@/assets/img/reviewer/cuarousal/1.jpeg'
 import img2 from '@/assets/img/reviewer/cuarousal/2.jpeg'
@@ -56,6 +64,9 @@ import img4 from '@/assets/img/reviewer/cuarousal/4.jpeg'
 import img5 from '@/assets/img/reviewer/cuarousal/5.jpeg'
 import img6 from '@/assets/img/reviewer/cuarousal/6.jpeg'
 import img7 from '@/assets/img/reviewer/media_gallery/2.jpeg'
+
+const autoCycle = ref(true)
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 const images = [img1, img2, img3, img4, img5, img6, img7]
 </script>

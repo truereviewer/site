@@ -5,23 +5,31 @@
     </div>
 
     <div class="z-[80] absolute top-40 md:top-auto">
-      <img class="opacity-10" src="/src/assets/img/bg-2.jpeg" alt="header background" />
+      <img class="opacity-10" src="/src/assets/img/bg-2.jpeg" alt="" />
     </div>
 
     <div class="z-[70] w-full min-h-svh absolute top-0 left-0"></div>
     <div class="z-[80] mt-16 text-center p-2">
       <div class="!mb-0 text-white">
         <h1 class="main-text-color bg-clip-text text-transparent !mb-4">TrueReviewer</h1>
-        <h3 class="!my-0 secondary-text secondary-text-colo font-bold">
+        <p class="!my-0 secondary-text secondary-text-colo font-bold">
           #1 Product Review Package for Laravel
-        </h3>
+        </p>
         <div class="!h-8 self-start !mt-4 !mb-2">
           <Transition name="fade">
-            <p v-if="currentKeyWord" class="!m-0 font-bold italic secondary-text-color">
+            <p
+              v-if="currentKeyWord"
+              class="!m-0 font-bold italic secondary-text-color"
+              aria-hidden="true"
+            >
               {{ currentKeyWord }}
             </p>
           </Transition>
         </div>
+        <p class="sr-only">
+          Featuring modern design, five independent components, advanced filters, AI support,
+          lifetime support, comprehensive documentation, and easy theming.
+        </p>
       </div>
       <div class="flex justify-center">
         <transition appear enter-active-class="animate__animated animate__backInUp">
@@ -59,7 +67,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, onMounted, onUnmounted } from 'vue'
 import RatingStars from '@/components/RatingStars.vue'
 import HeaderNav from './HeaderNav.vue'
 
@@ -81,26 +89,42 @@ const tweened = reactive({
   number: 0
 })
 
+const keywordTimers: number[] = []
+
 onMounted(() => {
   let currentIndex = 0
 
   currentKeyWord.value = keyWords[currentIndex]
 
-  setInterval(() => {
-    currentKeyWord.value = ''
-  }, 3000)
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return
+  }
 
-  setInterval(() => {
-    if (currentIndex === keyWords.length - 1) {
-      currentIndex = -1
-    }
-    currentKeyWord.value = keyWords[currentIndex + 1]
+  keywordTimers.push(
+    window.setInterval(() => {
+      currentKeyWord.value = ''
+    }, 3000),
+    window.setInterval(() => {
+      if (currentIndex === keyWords.length - 1) {
+        currentIndex = -1
+      }
+      currentKeyWord.value = keyWords[currentIndex + 1]
 
-    currentIndex++
-  }, 4000)
+      currentIndex++
+    }, 4000)
+  )
+})
+
+onUnmounted(() => {
+  keywordTimers.forEach((timer) => window.clearInterval(timer))
 })
 
 onMounted(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    tweened.number = 17
+    return
+  }
+
   gsap.to(tweened, { duration: 4, number: 17 })
 })
 </script>
@@ -166,5 +190,11 @@ onMounted(() => {
 .fade-leave-to {
   opacity: 0;
   transform: translateY(-10px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .secondary-text {
+    animation: none;
+  }
 }
 </style>

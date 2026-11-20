@@ -15,30 +15,30 @@
           can also be misleading. To address this, you can take certain measures. Leveraging AI to
           perform the following tests can help ensure the integrity of reviews.
         </p>
-        <ul class="list-none">
-          <li>
+        <div class="list-none">
+          <div>
             <h4>Profanity Check</h4>
             <p>
               Reviews are checked for profanity. If a review contains offensive language, it will be
               marked as failed and excluded.
             </p>
-          </li>
-          <li>
+          </div>
+          <div>
             <h4>Harassment Check</h4>
             <p>
               Reviews are checked for any form of harassment, including abuse or intentional insults
               directed at a product or person. If harassment is detected, the review will be marked
               as failed and excluded.
             </p>
-          </li>
-          <li>
+          </div>
+          <div>
             <h4>Robot Check</h4>
             <p>
               Verify whether a review was created by a human. If a review is identified as
               AI-generated, it will be marked as failed and excluded.
             </p>
-          </li>
-        </ul>
+          </div>
+        </div>
         <div>
           <h3>Sentiment Detector</h3>
           <p class="!mb-0">

@@ -1,8 +1,9 @@
 <template>
-  <div class="star-container">
+  <div class="star-container" role="img" aria-label="Rated 5 out of 5 stars">
     <div
       v-for="(star, index) in stars"
       :key="index"
+      aria-hidden="true"
       class="star animate-all p-1"
       :class="{ filled: star }"
     >
@@ -18,13 +19,18 @@ import { StarIcon } from '@heroicons/vue/16/solid'
 const stars = ref<boolean[]>([false, false, false, false, false]) // Initially empty stars
 
 const fillStars = () => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    stars.value = stars.value.map(() => true)
+    return
+  }
+
   stars.value.forEach((_, index) => {
     setTimeout(
       () => {
         stars.value[index] = true // Fill the star after a delay
       },
       (index + 1) * 1000
-    ) // 500ms delay for each star
+    )
   })
 }
 

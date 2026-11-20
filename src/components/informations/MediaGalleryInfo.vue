@@ -6,15 +6,15 @@
 
       <v-carousel
         class="lg:w-[75%] border rounded p-4 bg-gradient-to-br from-[oklch(from_var(--secondary-bg-color)_l_c_h_/_10%)] to-[oklch(from_var(--primary-bg-color)_l_c_h_/_70%)]"
-        :cycle="true"
+        :cycle="!reduceMotion"
         :interval="3000"
       >
         <v-carousel-item
           class="w-full"
-          v-for="slide in images"
+          v-for="(slide, index) in images"
           :key="slide"
           :src="slide"
-          alt="media gallery"
+          :alt="`Review media gallery example ${index + 1} of ${images.length}`"
           cover
         ></v-carousel-item>
       </v-carousel>
@@ -48,4 +48,6 @@ import img4 from '@/assets/img/reviewer/media_gallery/4.jpeg'
 const rcs = new ReviewerComponentService(ReviewerComponent.MEDIA_GALLERY)
 
 const images = [img1, img2, img3, img4]
+
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 </script>

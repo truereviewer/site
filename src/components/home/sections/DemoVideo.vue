@@ -6,7 +6,7 @@
         <iframe
           class="w-full lg:w-2/3 aspect-video p-1"
           src="https://www.youtube.com/embed/-NJszz8lnuA?si=Sl8HGlVcG3zYDgsl"
-          title="YouTube video player"
+          title="TrueReviewer demo: add review functionality in minutes"
           frameborder="0"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           referrerpolicy="strict-origin-when-cross-origin"
