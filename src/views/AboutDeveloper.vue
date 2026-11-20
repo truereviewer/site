@@ -1,26 +1,26 @@
 <template>
   <div class="font-sans">
     <div
-      class="px-4 prose max-w-none flex justify-end bg-gradient-to-br from-green-800 to-green-600"
+      class="px-4 dark:prose-invert prose max-w-none flex justify-end bg-gradient-to-b dark:from-[oklch(from_var(--dark-bg-color)_l_c_h_/_40%)] dark:to-[oklch(from_var(--dark-bg-ternary-color)_l_c_h_/_90%)] from-[oklch(from_var(--primary-bg-color)_l_c_h_/_40%)] to-[oklch(from_var(--primary-bg-color)_l_c_h_/_90%)]"
     >
       <HeaderNav />
     </div>
 
     <main id="main">
       <div
-        class="flex justify-center items-center min-h-[16rem] p-4 bg-gradient-to-br from-green-900 via-[30%] to-green-700"
+        class="flex justify-center items-center min-h-[16rem] p-4 bg-gradient-to-b dark:from-[oklch(from_var(--dark-bg-color)_l_c_h_/_40%)] dark:to-[oklch(from_var(--dark-bg-ternary-color)_l_c_h_/_90%)] from-[oklch(from_var(--primary-bg-color)_l_c_h_/_40%)] to-[oklch(from_var(--primary-bg-color)_l_c_h_/_90%)]"
       >
-        <div class="prose text-white lg:prose-lg !max-w-max">
-          <h1 class="text-white">Hi 👋 I'am Lakshan Madhushanka (LakM)</h1>
-          <div class="flex items-center">
-            <blockquote class="text-white prose lg:prose-lg">
+        <div class="prose lg:prose-lg dark:prose-invert !max-w-max">
+          <h1
+            class="!text-[var(--dark-bg-color)] dark:!text-[var(--dark-text-color)] !text-4xl !mb-0"
+          >
+            Hi 👋 I'am Lakshan Madhushanka (LakM)
+          </h1>
+          <div class="flex items-center ms-8">
+            <blockquote class="prose lg:prose-lg dark:prose-invert">
               I develop high-quality web applications with passion, applying everything I've learned
               over the past 5+ years. Learn more about me
-              <a
-                href="https://lakm.lovestoblog.com/"
-                target="_blank"
-                rel="noopener"
-                class="text-white"
+              <a href="https://lakm.lovestoblog.com/" target="_blank" rel="noopener" class=""
                 ><span class="sr-only">Learn more about me </span>here
                 <span class="sr-only">(opens in new tab)</span></a
               >
@@ -35,7 +35,7 @@
         </div>
       </div>
       <div
-        class="mx-4 lg:mx-12 prose lg:prose-lg max-w-none min-h-[calc(100svh-256px-66px-64px)] flex flex-col justify-start my-8 lg:ml-12"
+        class="mx-4 lg:mx-12 prose lg:prose-lg dark:prose-invert max-w-none min-h-[calc(100svh-256px-66px-64px)] flex flex-col justify-start my-8 lg:ml-12"
       >
         <div>
           <h2>Motivation</h2>
