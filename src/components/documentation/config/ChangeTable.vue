@@ -1,6 +1,6 @@
 <template>
   <DocumentationSection id="config-table">
-    <template #header><a href="#config-table">Change Table|Model</a></template>
+    <template #header> Change Table|Model </template>
     <template #content>
       <p>Before begin you should publish reviewer configs executing below command. .</p>
       <CodeBlock language="bash" code="php artisan vendor:publish --tag=reviewer-config" />
@@ -12,65 +12,76 @@
       <div class="space-y-6">
         <p>Reviewer has its own migrations/tables as below .</p>
 
-        <table
-          class="w-full overflow-auto table-auto whitespace-nowrap text-sm !mb-6 text-left rtl:text-right text-gray-500 dark:text-gray-400"
+        <div
+          class="overflow-auto"
+          tabindex="0"
+          role="region"
+          aria-label="Reviewer migration and table names table, scroll horizontally"
         >
-          <thead
-            class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"
+          <table
+            class="w-full table-auto whitespace-nowrap text-sm !mb-6 text-left rtl:text-right text-gray-500 dark:text-gray-400"
           >
-            <tr>
-              <th scope="col" class="px-6 py-3">Migration Name</th>
-              <th scope="col" class="px-6 py-3">Table Name</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
-              <th
-                scope="row"
-                class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white"
-              >
-                create_reviews_table
-              </th>
-              <td class="px-6 py-4">reviews</td>
-            </tr>
-            <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
-              <th
-                scope="row"
-                class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white"
-              >
-                create_review_statistics_table
-              </th>
-              <td class="px-6 py-4">review_statistics</td>
-            </tr>
-            <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
-              <th
-                scope="row"
-                class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white"
-              >
-                create_media_table
-              </th>
-              <td class="px-6 py-4">media</td>
-            </tr>
-            <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
-              <th
-                scope="row"
-                class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white"
-              >
-                create_reactions_table
-              </th>
-              <td class="px-6 py-4">reactions</td>
-            </tr>
-            <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
-              <th
-                scope="row"
-                class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white"
-              >
-                create_reports_table
-              </th>
-              <td class="px-6 py-4">reports</td>
-            </tr>
-          </tbody>
-        </table>
+            <caption class="sr-only">
+              Reviewer migrations and the database tables they create. The first column is the
+              migration name, the second column is the table name.
+            </caption>
+            <thead
+              class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"
+            >
+              <tr>
+                <th scope="col" class="px-6 py-3">Migration Name</th>
+                <th scope="col" class="px-6 py-3">Table Name</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
+                <th
+                  scope="row"
+                  class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white"
+                >
+                  create_reviews_table
+                </th>
+                <td class="px-6 py-4">reviews</td>
+              </tr>
+              <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
+                <th
+                  scope="row"
+                  class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white"
+                >
+                  create_review_statistics_table
+                </th>
+                <td class="px-6 py-4">review_statistics</td>
+              </tr>
+              <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
+                <th
+                  scope="row"
+                  class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white"
+                >
+                  create_media_table
+                </th>
+                <td class="px-6 py-4">media</td>
+              </tr>
+              <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
+                <th
+                  scope="row"
+                  class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white"
+                >
+                  create_reactions_table
+                </th>
+                <td class="px-6 py-4">reactions</td>
+              </tr>
+              <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
+                <th
+                  scope="row"
+                  class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white"
+                >
+                  create_reports_table
+                </th>
+                <td class="px-6 py-4">reports</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
         <p>
           When migrating these tables, name collisions may occur if your project already uses the
