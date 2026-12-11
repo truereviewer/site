@@ -57,7 +57,9 @@
               </tr>
             </thead>
             <tbody>
-              <tr class="bg-white hover:bg-gray-100 border-b dark:bg-gray-800 dark:border-gray-700">
+              <tr
+                class="bg-white hover:bg-gray-100 border-b dark:hover:bg-gray-600 dark:bg-gray-800 dark:border-gray-700"
+              >
                 <th
                   scope="row"
                   class="px-6 py-4 align-baseline font-medium text-gray-900 whitespace-nowrap dark:text-white"
@@ -65,14 +67,16 @@
                   <a href="#api-traits-reviewable-reviews">reviews()</a>
                 </th>
                 <td class="px-6 py-4">
-                  <div class="flex flex-col">
+                  <div class="flex flex-col dark:text-white">
                     <span>Illuminate\Database\Eloquent\Relations\MorphMany</span>
                     <span>Get all the reviews of a revewable model</span>
                   </div>
                 </td>
               </tr>
 
-              <tr class="bg-white hover:bg-gray-100 border-b dark:bg-gray-800 dark:border-gray-700">
+              <tr
+                class="bg-white hover:bg-gray-100 border-b dark:hover:bg-gray-600 dark:bg-gray-800 dark:border-gray-700"
+              >
                 <th
                   scope="row"
                   class="px-6 py-4 align-baseline font-medium text-gray-900 whitespace-nowrap dark:text-white"
@@ -80,7 +84,7 @@
                   <a href="#api-traits-reviewable-stats">reviewStats()</a>
                 </th>
                 <td class="px-6 py-4">
-                  <div class="flex flex-col">
+                  <div class="flex flex-col dark:text-white">
                     <span>Illuminate\Database\Eloquent\Relations\MorphOne</span>
                     <span>Get the reviews's statistics of a revewable model</span>
                   </div>
@@ -94,7 +98,10 @@
         <h3>Details</h3>
 
         <div class="space-y-4 text-base !mt-4">
-          <h4 id="api-traits-reviewable-reviews" class="mb-4 bg-gray-100 p-2">
+          <h4
+            id="api-traits-reviewable-reviews"
+            class="mb-4 dark:text-white dark:bg-gray-900 bg-gray-100 p-2"
+          >
             reviews(): Illuminate\Database\Eloquent\Relations\MorphMany
             <a
               href="#api-traits-reviewable-reviews"
@@ -104,7 +111,7 @@
             >
           </h4>
 
-          <p>Get all the reviews of a revewable model</p>
+          <p>Get all the reviews of a reviewable model</p>
 
           <div>
             <p class="font-bold">Parameters</p>
@@ -118,7 +125,7 @@
         </div>
 
         <div class="space-y-2 text-base">
-          <h4 id="api-traits-reviewable-stats" class="mb-4 bg-gray-100 p-2">
+          <h4 id="api-traits-reviewable-stats" class="mb-4 dark:bg-gray-900 bg-gray-100 p-2">
             reviewStats(): Illuminate\Database\Eloquent\Relations\MorphOne
             <a
               href="#api-traits-reviewable-stats"
