@@ -171,6 +171,13 @@ h4 {
   @apply rounded;
 }
 
+
+@media (prefers-color-scheme: dark) {
+  .code-inline {
+    @apply bg-gray-700;
+  }
+}
+
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
