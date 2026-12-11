@@ -910,6 +910,21 @@
                 <div class="ml-2">
                   <a
                     :class="{
+                      'text-[var(--main-text-color)]': currentSection === '#api-reference'
+                    }"
+                    href="#api-reference"
+                    :aria-current="currentSection === '#api-reference' ? 'true' : undefined"
+                    ><span
+                      v-if="currentSection === '#api-reference'"
+                      class="mr-1"
+                      aria-hidden="true"
+                      >#</span
+                    ><span>API Reference</span></a
+                  >
+                </div>
+                <div class="ml-2 mt-2">
+                  <a
+                    :class="{
                       'text-[var(--main-text-color)]': currentSection === '#api-traits'
                     }"
                     href="#api-traits"

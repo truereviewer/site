@@ -38,6 +38,7 @@
         <AIComponent />
 
         <!--API-->
+        <ApiReferenceComponent />
         <TraitComponent />
 
         <FooterComponent />
@@ -63,6 +64,7 @@ import ReviewPagination from '@/components/documentation/config/ReviewPagination
 import ReviewPermissions from '@/components/documentation/config/ReviewPermissions.vue'
 import OtherOptions from '@/components/documentation/config/OtherOptions.vue'
 import AIComponent from '@/components/documentation/AIComponent.vue'
+import ApiReferenceComponent from '@/components/documentation/api/ApiReferenceComponent.vue'
 import TraitComponent from '@/components/documentation/api/TraitComponent.vue'
 import FooterComponent from '@/components/FooterComponent.vue'
 import { useMetaTags } from '@/composables/useMetaTags'
